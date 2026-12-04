@@ -1,5 +1,13 @@
 
-const PROMOS=[{"id":"promo1","n":1,"name":"2 pizzas de muzzarella a la piedra","price":22000,"img":"./assets/generated/2c86e5406bf83c5c.webp"},{"id":"promo2","n":2,"name":"1 pizza de muzzarella a la piedra + 1 pizza especial","price":25000,"img":"./assets/generated/b0242a8e465fbcfb.webp"},{"id":"promo3","n":3,"name":"1 pizza de muzzarella a la piedra + 1 docena de empanadas","price":27000,"img":"./assets/generated/72d4083d7a3ecb24.webp","desc":"Docena a elección: jamón y queso, carne o pollo"},{"id":"promo5","n":5,"name":"2 lomos completos + fritas","price":29900,"img":"./assets/generated/fa49ae670f632e45.webp"},{"id":"promo6","n":6,"name":"2 sándwiches de bondiola + fritas","price":25900,"img":"./assets/generated/1e5d7e41cda95910.webp"},{"id":"promo7","n":7,"name":"2 hamburguesas completas XL + fritas","price":23000,"img":"./assets/generated/342abe21e4e319b4.webp","desc":"Medallones de 150 g cada uno"},{"id":"promo8","n":8,"name":"2 pizzas de muzzarella al molde","price":20000,"img":"./assets/generated/a64437401731e458.webp"}];
+const PROMOS=[
+ {"id":"promo1","n":1,"name":"2 pizzas de muzzarella a la piedra","price":26000,"img":"./assets/generated/2c86e5406bf83c5c.webp"},
+ {"id":"promo2","n":2,"name":"1 pizza de muzzarella a la piedra + 1 pizza especial","price":28900,"img":"./assets/generated/b0242a8e465fbcfb.webp"},
+ {"id":"promo3","n":3,"name":"1 pizza de muzzarella a la piedra + 1 docena de empanadas","price":28000,"img":"./assets/generated/72d4083d7a3ecb24.webp","desc":"Docena a elección: jamón y queso, carne o pollo"},
+ {"id":"promo5","n":4,"name":"2 lomos completos + fritas","price":29900,"img":"./assets/generated/fa49ae670f632e45.webp"},
+ {"id":"promo6","n":5,"name":"2 sándwiches de bondiola + fritas","price":27000,"img":"./assets/generated/1e5d7e41cda95910.webp"},
+ {"id":"promo7","n":6,"name":"2 hamburguesas completas XL + fritas","price":23000,"img":"./assets/generated/342abe21e4e319b4.webp","desc":"Medallones de 150 g cada uno"},
+ {"id":"promo8","n":7,"name":"2 pizzas de muzzarella al molde","price":23000,"img":"./assets/generated/a64437401731e458.webp"}
+];
 const PRODUCTS=[
  {"cat":"Hamburguesas","name":"Hamburguesa completa XL + fritas","price":13500,"desc":"Pan de papa, medallón de carne de 150 g, jamón, mozzarella, tomate, lechuga, huevo y mayonesa."},
  {"cat":"Hamburguesas","name":"Cheeseburger XL simple + fritas","price":10500,"desc":"Pan de papa, 1 medallón de carne de 150 g, 2 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
@@ -29,7 +37,7 @@ const PRODUCTS=[
  {"cat":"Sándwiches","name":"Sándwich de pollo desmechado (sin fritas)","price":9900,"desc":"Pan de la casa, pollo desmechado, lechuga, tomate, queso Tybo y mayonesa."},
  {"cat":"Sándwiches","name":"Sándwich de milanesa de pollo + fritas","price":13500,"desc":"Pan de la casa, milanesa de pollo de 300 g, lechuga, tomate, huevo, jamón y mayonesa."},
  {"cat":"Sándwiches","name":"Sándwich de milanesa de carne + fritas","price":15900,"desc":"Pan de la casa, milanesa de carne de 250 g, lechuga, tomate, huevo, jamón y mayonesa."},
- {"cat":"Sándwiches","name":"Sándwich de bondiola desmechada","price":15500,"desc":"Pan de la casa, bondiola desmechada cocinada en cerveza negra y vegetales, lechuga, tomate y mayonesa."},
+ {"cat":"Sándwiches","name":"Sándwich de bondiola desmechada + fritas","price":15500,"desc":"Pan de la casa, bondiola desmechada cocinada en cerveza negra y vegetales, lechuga, tomate y mayonesa."},
  {"cat":"Sándwiches","name":"Sándwich de matambre de cerdo + fritas","price":14900,"desc":"Pan de la casa, matambre de cerdo al limón, lechuga, tomate y mayonesa."},
  {"cat":"Sándwiches","name":"Sándwich de vacío premium + fritas","price":21900,"desc":"Pan de la casa, 300 g de vacío cocinado al horno de barro en sus jugos, salsa criolla y mayonesa."},
  {"cat":"Lomos","name":"Lomo completo + fritas","price":16900,"desc":"Pan de la casa, 150 g de lomo, mozzarella, jamón cocido, huevo, lechuga, tomate y mayonesa."},
@@ -221,7 +229,7 @@ function render(){
  let blocks=[];
  const pp=PROMOS.filter(x=>(x.name+" "+(x.desc||"")+" "+(x.label||"")+" "+(x.note||"")).toLowerCase().includes(q));
  if(pp.length){
-   blocks.push(`<section id="sec-${slug("Promos")}" class="menuSection"><div class="sectionTitle"><h2>Promociones y combos</h2>${quickWhatsAppButton("Promociones y combos")}</div><div class="goldline"></div><p class="desc">Las promociones no incluyen bebidas. </p><div class="grid">${pp.map(x=>`<article class="card promo"><div class="pbg promo-bg-${x.n}">${promoMedia(x)}</div><div class="pcontent"><span class="pill">${x.label||`Promo ${x.n}`}</span><h3>${x.name}</h3>${x.desc?`<div class="desc">${x.desc}</div>`:""}${x.note?`<div class="desc">${x.note}</div>`:""}<div class="row"><span class="price">${money(x.price)}</span><button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'Promos')">+</button></div></div></article>`).join("")}</div></section>`);
+   blocks.push(`<section id="sec-${slug("Promos")}" class="menuSection"><div class="sectionTitle"><h2>Promociones y combos</h2>${quickWhatsAppButton("Promociones y combos")}</div><div class="goldline"></div><p class="desc">Las promociones no incluyen bebidas. </p><div class="grid">${pp.map(x=>`<article class="card promo"><div class="pbg promo-bg-${x.id.slice(5)}">${promoMedia(x)}</div><div class="pcontent"><span class="pill">${x.label||`Promo ${x.n}`}</span><h3>${x.name}</h3>${x.desc?`<div class="desc">${x.desc}</div>`:""}${x.note?`<div class="desc">${x.note}</div>`:""}<div class="row"><span class="price">${money(x.price)}</span><button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'Promos')">+</button></div></div></article>`).join("")}</div></section>`);
  }
  for(const cat of CATS.filter(c=>c!=="Promos")){
    let a=PRODUCTS.filter(x=>x.cat===cat && (x.name+" "+x.desc).toLowerCase().includes(q));
