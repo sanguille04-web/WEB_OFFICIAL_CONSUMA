@@ -1,33 +1,104 @@
 
 const PROMOS=[{"id":"promo1","n":1,"name":"2 pizzas de muzzarella a la piedra","price":22000,"img":"./assets/generated/2c86e5406bf83c5c.webp"},{"id":"promo2","n":2,"name":"1 pizza de muzzarella a la piedra + 1 pizza especial","price":25000,"img":"./assets/generated/b0242a8e465fbcfb.webp"},{"id":"promo3","n":3,"name":"1 pizza de muzzarella a la piedra + 1 docena de empanadas","price":27000,"img":"./assets/generated/72d4083d7a3ecb24.webp","desc":"Docena a elección: jamón y queso, carne o pollo"},{"id":"promo4","n":4,"name":"4 hamburguesas completas + fritas","price":36900,"img":"./assets/generated/promo4-burgers-completas-20260909.webp","desc":"Medallones de 100 g cada uno"},{"id":"promo5","n":5,"name":"2 lomos completos + fritas","price":29900,"img":"./assets/generated/fa49ae670f632e45.webp"},{"id":"promo6","n":6,"name":"2 sándwiches de bondiola + fritas","price":25900,"img":"./assets/generated/1e5d7e41cda95910.webp"},{"id":"promo7","n":7,"name":"2 hamburguesas completas XL + fritas","price":23000,"img":"./assets/generated/342abe21e4e319b4.webp","desc":"Medallones de 150 g cada uno"},{"id":"promo8","n":8,"name":"2 pizzas de muzzarella al molde","price":20000,"img":"./assets/generated/a64437401731e458.webp"}];
-const PRODUCTS=[{"cat":"Hamburguesas","name":"Cheeseburger + fritas","price":8500,"desc":"Pan de papa · Medallón 100 g · Cheddar, cebolla caramelizada, mayonesa y mostaza"},{"cat":"Hamburguesas","name":"Cheeseburger XL + fritas","price":9900,"desc":"Pan de papa · Medallón 150 g · Cheddar, cebolla caramelizada, mayonesa y mostaza"},{"cat":"Hamburguesas","name":"Completa + fritas","price":10500,"desc":"Pan de papa · Medallón 100 g · Jamón, muzzarella, tomate, lechuga, huevo y mayonesa"},{"cat":"Hamburguesas","name":"Completa XL + fritas","price":12500,"desc":"Pan de papa · Medallón 150 g · Jamón, muzzarella, tomate, lechuga, huevo y mayonesa"},{"cat":"Hamburguesas","name":"Americana Doble + fritas","price":13500,"desc":"Pan de papa · 2 medallones de 100 g · Cheddar, bacon, cebolla caramelizada y salsa americana de la casa"},{"cat":"Hamburguesas","name":"Americana Doble XL + fritas","price":15500,"desc":"Pan de papa · 2 medallones de 150 g · Cheddar, bacon, cebolla caramelizada y salsa americana de la casa"},{"cat":"Hamburguesas","name":"Hamburguesa Gigante para Compartir + fritas","price":28000,"desc":"Rinde 8 porciones · Pan de la casa · 750 g de carne, jamón, muzzarella, huevo, lechuga y tomate"},{"cat":"Hamburguesas","name":"Pizza Burger para Compartir + fritas","price":34000,"desc":"Rinde 8 porciones · Pan de la casa · 750 g de carne, jamón, muzzarella, huevo, lechuga, tomate, muzzarella derretida y aceitunas verdes"},{"cat":"Pizzas","name":"Pizza muzzarella al molde","price":12000,"desc":""},{"cat":"Pizzas","name":"Pizza muzzarella a la piedra","price":14000,"desc":""},{"cat":"Pizzas","name":"Pizza doble muzzarella","price":16000,"desc":""},{"cat":"Pizzas","name":"Pizza napolitana","price":16000,"desc":""},{"cat":"Pizzas","name":"Pizza roquefort","price":16000,"desc":""},{"cat":"Pizzas","name":"Pizza fugazza","price":16000,"desc":""},{"cat":"Pizzas","name":"Pizza huevo y morrón","price":16000,"desc":""},{"cat":"Pizzas","name":"Pizza especial","price":17000,"desc":""},{"cat":"Pizzas","name":"Pizza especial con huevo y morrón","price":18000,"desc":""},{"cat":"Pizzas","name":"Pizza pepperoni","price":17000,"desc":""},{"cat":"Pizzas","name":"Pizza cuatro quesos","price":18000,"desc":"Muzzarella, queso Holanda, roquefort y parmesano"},{"cat":"Pizzas","name":"Pizza jamón crudo y rúcula","price":19000,"desc":""},{"cat":"Papas","name":"Papas chicas","price":4000,"desc":""},{"cat":"Papas","name":"Papas medianas","price":6000,"desc":""},{"cat":"Papas","name":"Papas grandes","price":8000,"desc":""},{"cat":"Papas","name":"Papas chicas con cheddar y bacon","price":6000,"desc":""},{"cat":"Papas","name":"Papas medianas con cheddar y bacon","price":8000,"desc":""},{"cat":"Papas","name":"Papas grandes con cheddar y bacon","price":10000,"desc":""},{"cat":"Sándwiches","name":"Pollo mechado · sin fritas","price":10000,"desc":"Pan de la casa · Pollo desmenuzado, lechuga, tomate, queso de barra y mayonesa"},{"cat":"Sándwiches","name":"Milanesa de pollo + fritas","price":13000,"desc":"Pan de la casa · Milanesa de pollo 300 g, lechuga, tomate, huevo, jamón y mayonesa"},{"cat":"Sándwiches","name":"Milanesa de carne + fritas","price":16000,"desc":"Pan de la casa · Milanesa de nalga 250 g, lechuga, tomate, huevo, jamón, muzzarella y mayonesa"},{"cat":"Sándwiches","name":"Bondiola + fritas","price":15000,"desc":"Pan de la casa · Bondiola desmechada a la cerveza negra con vegetales, lechuga, tomate y mayonesa"},{"cat":"Sándwiches","name":"Matambre de cerdo + fritas","price":15000,"desc":"Pan de la casa · Matambre de cerdo, lechuga, tomate y mayonesa"},{"cat":"Sándwiches","name":"Vacío + fritas","price":21900,"desc":"Pan de la casa · 300 g de vacío cocinado en sus jugos, salsa criolla y mayonesa"},{"cat":"Lomos","name":"Lomo completo + fritas","price":16000,"desc":"Pan de la casa · 130 g de lomo, muzzarella, jamón, huevo, lechuga, tomate y mayonesa"},{"cat":"Lomos","name":"Lomo completo XL + fritas","price":22000,"desc":"Pan de la casa · 200 g de lomo, muzzarella, jamón, huevo, lechuga, tomate y mayonesa"},{"cat":"Lomos","name":"Lomo XL a la pizza + fritas","price":24000,"desc":"200 g de lomo · Completo, cubierto con muzzarella derretida, aceitunas verdes y morrón"},{"cat":"Lomos","name":"Lomo gigante para compartir + fritas","price":36000,"desc":"Rinde 8 porciones · Pan de la casa · 400 g de lomo, muzzarella, jamón, huevo, lechuga, tomate y mayonesa"},{"cat":"Lomos","name":"Pizza lomo para compartir + fritas","price":40000,"desc":"Rinde 8 porciones · 400 g de lomo · Completo, cubierto con muzzarella derretida, aceitunas verdes y morrón"},{"cat":"Platos","name":"Matambre de cerdo al limón","price":10000,"desc":"Papas fritas o ensalada"},{"cat":"Platos","name":"Matambre de cerdo a la pizza","price":12000,"desc":"Papas fritas o ensalada"},{"cat":"Platos","name":"Filet de pollo al limón","price":9000,"desc":"Papas fritas o ensalada"},{"cat":"Platos","name":"Filet de pollo a la pizza","price":11000,"desc":"Papas fritas o ensalada"},{"cat":"Platos","name":"Vacío al plato","price":17000,"desc":"300 g de vacío cocinado lentamente en sus jugos · Papas fritas o ensalada"},{"cat":"Milanesas","name":"Milanesa de pollo a caballo","price":14000,"desc":"350 g · Dos huevos fritos · Papas fritas o ensalada"},{"cat":"Milanesas","name":"Milanesa de pollo a la napolitana","price":16000,"desc":"350 g · Muzzarella, tomate y jamón cocido · Papas fritas o ensalada"},{"cat":"Milanesas","name":"Milanesa de pollo a la suiza","price":16000,"desc":"350 g · Muzzarella y morrón rojo · Papas fritas o ensalada"},{"cat":"Milanesas","name":"Milanesa de carne a caballo","price":16000,"desc":"350 g de nalga · Dos huevos fritos · Papas fritas o ensalada"},{"cat":"Milanesas","name":"Milanesa de carne a la napolitana","price":18000,"desc":"350 g de nalga · Muzzarella, tomate y jamón cocido · Papas fritas o ensalada"},{"cat":"Milanesas","name":"Milanesa de carne a la suiza","price":18000,"desc":"350 g de nalga · Muzzarella y morrón rojo · Papas fritas o ensalada"},{"cat":"Empanadas","name":"Jamón y queso · Unidad","price":1800,"desc":"1 unidades"},{"cat":"Empanadas","name":"Jamón y queso · Media docena","price":7500,"desc":"6 unidades"},{"cat":"Empanadas","name":"Jamón y queso · Docena","price":15000,"desc":"12 unidades"},{"cat":"Empanadas","name":"Carne · Unidad","price":1800,"desc":"1 unidades"},{"cat":"Empanadas","name":"Carne · Media docena","price":7500,"desc":"6 unidades"},{"cat":"Empanadas","name":"Carne · Docena","price":15000,"desc":"12 unidades"},{"cat":"Empanadas","name":"Pollo · Unidad","price":1800,"desc":"1 unidades"},{"cat":"Empanadas","name":"Pollo · Media docena","price":7500,"desc":"6 unidades"},{"cat":"Empanadas","name":"Pollo · Docena","price":15000,"desc":"12 unidades"},{"cat":"Empanadas","name":"Árabe · Unidad","price":1800,"desc":"1 unidades"},{"cat":"Empanadas","name":"Árabe · Media docena","price":8500,"desc":"6 unidades"},{"cat":"Empanadas","name":"Árabe · Docena","price":17000,"desc":"12 unidades"},{"cat":"Empanadas","name":"Bondiola a la cerveza · Unidad","price":2200,"desc":"1 unidades"},{"cat":"Empanadas","name":"Bondiola a la cerveza · Media docena","price":8500,"desc":"6 unidades"},{"cat":"Empanadas","name":"Bondiola a la cerveza · Docena","price":17000,"desc":"12 unidades"},{"cat":"Ensaladas","name":"Ensalada César","price":8000,"desc":"Pollo, lechuga, parmesano, croutones y aderezo César"},{"cat":"Ensaladas","name":"Ensalada mixta","price":6000,"desc":"Lechuga, tomate y zanahoria"},{"cat":"Ensaladas","name":"Ensalada de zanahoria, tomate y huevo duro","price":6000,"desc":""},{"cat":"Postres","name":"Bombón escocés","price":2250,"desc":"Postre helado con cobertura de chocolate"},
-{"cat":"Postres","name":"Flan casero con dulce de leche","price":4000,"desc":"Flan tradicional acompañado con dulce de leche"},
-{"cat":"Postres","name":"Postre Oreo","price":4000,"desc":"Postre cremoso con galletitas Oreo"},
-{"cat":"Postres","name":"Tiramisú","price":4000,"desc":"Postre en capas con café, crema y cacao"},
-{"cat":"Postres","name":"Chocotorta","price":4000,"desc":"Capas de galletitas de chocolate y crema de dulce de leche"},
-{"cat":"Postres","name":"Mousse de dulce de leche con crema","price":4000,"desc":"Mousse de dulce de leche acompañado con crema"},
-{"cat":"Postres","name":"Mousse de chocolate con crema","price":4000,"desc":"Mousse de chocolate acompañado con crema"},
-{"cat":"Bebidas","name":"Lata de Coca-Cola","desc":"","price":2000},{"cat":"Bebidas","name":"Lata de Sprite","desc":"","price":2000},{"cat":"Bebidas","name":"Lata de Fanta","desc":"","price":2000},{"cat":"Bebidas","name":"Coca-Cola de 1,5 Lt","desc":"","price":4700},{"cat":"Bebidas","name":"Fanta de 1,5 Lt","desc":"","price":4700},{"cat":"Bebidas","name":"Sprite de 1,5 Lt","desc":"","price":4700},{"cat":"Bebidas","name":"Lata Quilmes 473 cc","desc":"","price":2300},{"cat":"Bebidas","name":"Latón Quilmes 710 cc","desc":"","price":3600},{"cat":"Bebidas","name":"Latón Schneider 710 cc","desc":"","price":3100},{"cat":"Bebidas","name":"Cerveza Quilmes botella 1 L","desc":"","price":4200},{"cat":"Bebidas","name":"Cerveza Andes botella 1 L","desc":"","price":4000}];
+const PRODUCTS=[
+ {"cat":"Hamburguesas","name":"Hamburguesa completa XL + fritas","price":13400,"desc":"Pan de papa, medallón de 150 g, jamón, muzzarella, tomate, lechuga, huevo y mayonesa."},
+ {"cat":"Hamburguesas","name":"Cheeseburger simple XL + fritas","price":10500,"desc":"Pan de papa, 1 medallón de carne de 150 g, 2 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
+ {"cat":"Hamburguesas","name":"Cheeseburger doble XL + fritas","price":14500,"desc":"Pan de papa, 2 medallones de carne de 150 g, 4 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
+ {"cat":"Hamburguesas","name":"Hamburguesa americana simple XL + fritas","price":12800,"desc":"Pan de papa, 1 medallón de carne de 150 g, 2 fetas de cheddar, bacon, cebolla caramelizada, mayonesa y salsa Consuma."},
+ {"cat":"Hamburguesas","name":"Hamburguesa americana doble XL + fritas","price":15600,"desc":"Pan de papa, 2 medallones de carne de 150 g, 4 fetas de cheddar, bacon, cebolla caramelizada, mayonesa y salsa Consuma."},
+ {"cat":"Hamburguesas","name":"Hamburguesa gigante para compartir (tamaño pizza) + fritas","price":31400,"desc":"Rinde 8 porciones. Pan de la casa, 750 g de carne, jamón, muzzarella, huevo, lechuga y tomate. Sin extras.","sinExtras":true},
+ {"cat":"Hamburguesas","name":"Pizza Burger para compartir (tamaño pizza) + fritas","price":34000,"desc":"Rinde 8 porciones. Pan de la casa, 750 g de carne, jamón, muzzarella, huevo, lechuga y tomate. Cubierta con muzzarella derretida, aceitunas verdes y morrones. Sin extras.","sinExtras":true},
+ {"cat":"Pizzas","name":"Pizza muzzarella al molde","price":13300,"desc":"250 g de muzzarella, salsa de tomate, orégano y aceitunas verdes."},
+ {"cat":"Pizzas","name":"Pizza muzzarella a la piedra","price":14400,"desc":"300 g de muzzarella, salsa de tomate, orégano y aceitunas verdes."},
+ {"cat":"Pizzas","name":"Pizza doble muzzarella a la piedra","price":16300,"desc":"400 g de muzzarella, salsa de tomate, orégano y aceitunas negras."},
+ {"cat":"Pizzas","name":"Pizza napolitana a la piedra","price":16300,"desc":"300 g de muzzarella, salsa de tomate, orégano, tomate y ajo y aceitunas negras."},
+ {"cat":"Pizzas","name":"Pizza roquefort a la piedra","price":16300,"desc":"300 g de muzzarella, salsa de tomate, orégano, 100 g de queso azul y aceitunas negras."},
+ {"cat":"Pizzas","name":"Pizza fugazza a la piedra","price":16300,"desc":"300 g de muzzarella, salsa de tomate, orégano, cebolla y aceitunas negras."},
+ {"cat":"Pizzas","name":"Pizza huevo y morrón a la piedra","price":16300,"desc":"300 g de muzzarella, salsa de tomate, orégano, huevo duro rallado y morrones y aceitunas negras."},
+ {"cat":"Pizzas","name":"Pizza especial a la piedra","price":17600,"desc":"300 g de muzzarella, salsa de tomate, orégano, jamón cocido y morrones y aceitunas negras."},
+ {"cat":"Pizzas","name":"Pizza especial con huevo y morrón a la piedra","price":18700,"desc":"300 g de muzzarella, salsa de tomate, orégano, jamón cocido, huevo duro rallado y morrones y aceitunas negras."},
+ {"cat":"Pizzas","name":"Pizza pepperoni a la piedra","price":17600,"desc":"300 g de muzzarella, salsa de tomate, orégano, pepperoni y aceitunas negras."},
+ {"cat":"Pizzas","name":"Pizza cuatro quesos a la piedra","price":18800,"desc":"300 g de muzzarella, salsa de tomate, orégano, roquefort, parmesano y queso fymbo y aceitunas negras."},
+ {"cat":"Pizzas","name":"Pizza jamón crudo y rúcula","price":19900,"desc":"300 g de muzzarella, salsa de tomate, orégano, jamón crudo y rúcula y aceitunas negras."},
+ {"cat":"Papas","name":"Papas chicas","price":4400,"desc":"200 g de papas sazonadas con Doritos."},
+ {"cat":"Papas","name":"Papas medianas","price":6300,"desc":"400 g de papas sazonadas con Doritos."},
+ {"cat":"Papas","name":"Papas grandes","price":8600,"desc":"600 g de papas sazonadas con Doritos."},
+ {"cat":"Papas","name":"Papas chicas con cheddar y bacon","price":6600,"desc":"200 g de papas sazonadas con Doritos, cheddar líquido, cebollita de verdeo y bacon en cubos."},
+ {"cat":"Papas","name":"Papas medianas con cheddar y bacon","price":8500,"desc":"400 g de papas sazonadas con Doritos, cheddar líquido, cebollita de verdeo y bacon en cubos."},
+ {"cat":"Papas","name":"Papas grandes con cheddar y bacon","price":10900,"desc":"600 g de papas sazonadas con Doritos, cheddar líquido, cebollita de verdeo y bacon en cubos."},
+ {"cat":"Sándwiches","name":"Sándwich de pollo mechado sin fritas","price":9900,"desc":"Pan de la casa, pollo desmechado, lechuga, tomate, queso tybo y mayonesa."},
+ {"cat":"Sándwiches","name":"Sándwich de milanesa de pollo + fritas","price":13400,"desc":"Pan de la casa, 300 g de milanesa de pollo, lechuga, tomate, huevo, jamón y mayonesa."},
+ {"cat":"Sándwiches","name":"Sándwich de milanesa de carne + fritas","price":15800,"desc":"Pan de la casa, 250 g de milanesa de carne, lechuga, tomate, huevo, jamón y mayonesa."},
+ {"cat":"Sándwiches","name":"Sándwich de bondiola desmechada","price":15400,"desc":"Pan de la casa, bondiola desmechada cocinada en cerveza negra y vegetales, lechuga, tomate y mayonesa."},
+ {"cat":"Sándwiches","name":"Sándwich de matambre de cerdo + fritas","price":14600,"desc":"Pan de la casa, matambre de cerdo al limón, lechuga, tomate y mayonesa."},
+ {"cat":"Sándwiches","name":"Sándwich de vacío premium + fritas","price":21900,"desc":"Pan de la casa, 300 g de vacío cocinado al horno de barro en sus jugos, salsa criolla y mayonesa."},
+ {"cat":"Lomos","name":"Lomo completo + fritas","price":16800,"desc":"Pan de la casa, 150 g de lomo, muzzarella, jamón cocido, huevo, lechuga, tomate y mayonesa."},
+ {"cat":"Lomos","name":"Lomo completo XL + fritas","price":21900,"desc":"Pan de la casa, 200 g de lomo, muzzarella, jamón cocido, huevo, lechuga, tomate y mayonesa."},
+ {"cat":"Lomos","name":"Lomo pizza completo XL + fritas","price":24300,"desc":"Pan de la casa, 200 g de lomo, muzzarella, jamón cocido, huevo, lechuga, tomate y mayonesa. Cubierto con muzzarella, aceitunas y morrones."},
+ {"cat":"Lomos","name":"Lomo americano + fritas","price":17900,"desc":"Pan de la casa, 150 g de lomo, panceta ahumada, cheddar líquido, huevo, muzzarella y salsa Consuma."},
+ {"cat":"Lomos","name":"Lomo americano XL + fritas","price":23600,"desc":"Pan de la casa, 200 g de lomo, panceta ahumada, cheddar líquido, huevo, muzzarella y salsa Consuma."},
+ {"cat":"Lomos","name":"Lomo pizza americano XL + fritas","price":25400,"desc":"Pan de la casa, 200 g de lomo, panceta ahumada, cheddar líquido, huevo, muzzarella y salsa Consuma. Cubierto con muzzarella, aceitunas y morrones."},
+ {"cat":"Lomos","name":"Lomo gigante para compartir (tamaño pizza) + fritas","price":35900,"desc":"Rinde 8 porciones. Pan de la casa, 400 g de lomo, muzzarella, jamón, huevo, lechuga, tomate y mayonesa. Sin extras.","sinExtras":true},
+ {"cat":"Lomos","name":"Pizza lomo para compartir (tamaño pizza) + fritas","price":39900,"desc":"Rinde 8 porciones. Pan de la casa, 400 g de lomo, muzzarella, jamón, huevo, lechuga, tomate y mayonesa. Cubierto con muzzarella, aceitunas y morrones. Sin extras.","sinExtras":true},
+ {"cat":"Platos","name":"Matambre de cerdo al limón","price":9900,"desc":"Con fritas o ensalada."},
+ {"cat":"Platos","name":"Matambre de cerdo a la pizza","price":12500,"desc":"Con fritas o ensalada."},
+ {"cat":"Platos","name":"Filet de pollo al limón","price":9400,"desc":"Con fritas o ensalada."},
+ {"cat":"Platos","name":"Filet de pollo a la pizza","price":11800,"desc":"Con fritas o ensalada."},
+ {"cat":"Platos","name":"Vacío premium al horno de barro","price":16400,"desc":"300 g de vacío cocido. Con fritas o ensalada."},
+ {"cat":"Milanesas","name":"Milanesa de pollo a caballo","price":13600,"desc":"300 g de milanesa de pollo, dos huevos fritos montados. Con fritas o ensalada."},
+ {"cat":"Milanesas","name":"Milanesa de pollo a la suiza","price":14400,"desc":"300 g de milanesa de pollo, muzzarella y morrón rojo. Con fritas o ensalada."},
+ {"cat":"Milanesas","name":"Milanesa de pollo a la napolitana","price":15200,"desc":"300 g de milanesa de pollo, muzzarella, jamón, tomate y orégano. Con fritas o ensalada."},
+ {"cat":"Milanesas","name":"Milanesa de carne a caballo","price":14300,"desc":"300 g de milanesa de carne, dos huevos fritos montados. Con fritas o ensalada."},
+ {"cat":"Milanesas","name":"Milanesa de carne a la suiza","price":15200,"desc":"300 g de milanesa de carne, muzzarella y morrón. Con fritas o ensalada."},
+ {"cat":"Milanesas","name":"Milanesa de carne a la napolitana","price":16700,"desc":"300 g de milanesa de carne, muzzarella, jamón, tomate y orégano. Con fritas o ensalada."},
+ {"cat":"Empanadas","name":"Jamón y queso · Unidad","price":1800,"desc":""},
+ {"cat":"Empanadas","name":"Jamón y queso · Media docena","price":7750,"desc":""},
+ {"cat":"Empanadas","name":"Jamón y queso · Docena","price":15500,"desc":""},
+ {"cat":"Empanadas","name":"Carne · Unidad","price":1800,"desc":""},
+ {"cat":"Empanadas","name":"Carne · Media docena","price":7750,"desc":""},
+ {"cat":"Empanadas","name":"Carne · Docena","price":15500,"desc":""},
+ {"cat":"Empanadas","name":"Pollo · Unidad","price":1800,"desc":""},
+ {"cat":"Empanadas","name":"Pollo · Media docena","price":7750,"desc":""},
+ {"cat":"Empanadas","name":"Pollo · Docena","price":15500,"desc":""},
+ {"cat":"Empanadas","name":"Árabe · Unidad","price":2000,"desc":""},
+ {"cat":"Empanadas","name":"Árabe · Media docena","price":8750,"desc":""},
+ {"cat":"Empanadas","name":"Árabe · Docena","price":17500,"desc":""},
+ {"cat":"Empanadas","name":"Bondiola a la cerveza · Unidad","price":2000,"desc":""},
+ {"cat":"Empanadas","name":"Bondiola a la cerveza · Media docena","price":8750,"desc":""},
+ {"cat":"Empanadas","name":"Bondiola a la cerveza · Docena","price":17500,"desc":""},
+ {"cat":"Ensaladas","name":"Ensalada mixta","price":4500,"desc":"Lechuga y tomate."},
+ {"cat":"Ensaladas","name":"Ensalada completa","price":5500,"desc":"Lechuga, tomate, zanahoria rallada y huevo duro."},
+ {"cat":"Ensaladas","name":"Ensalada César","price":6500,"desc":"160 g de pollo desmechado, lechuga repollada, parmesano, croutones y aderezo César."},
+ {"cat":"Postres","name":"Bombón escocés","price":2700,"desc":"Postre helado con cobertura de chocolate"},
+ {"cat":"Postres","name":"Flan casero con dulce de leche","price":4000,"desc":"Flan tradicional acompañado con dulce de leche"},
+ {"cat":"Postres","name":"Postre Oreo","price":4000,"desc":"Postre cremoso con galletitas Oreo"},
+ {"cat":"Postres","name":"Tiramisú","price":4000,"desc":"Postre en capas con café, crema y cacao"},
+ {"cat":"Postres","name":"Chocotorta","price":4000,"desc":"Capas de galletitas Chocolinas y crema de dulce de leche."},
+ {"cat":"Postres","name":"Mousse de dulce de leche con crema","price":4000,"desc":"Mousse de dulce de leche acompañado con crema"},
+ {"cat":"Postres","name":"Mousse de chocolate con crema","price":4000,"desc":"Mousse de chocolate acompañado con crema"},
+ {"cat":"Bebidas","name":"Lata de Coca-Cola","price":2000,"desc":""},
+ {"cat":"Bebidas","name":"Lata de Sprite","price":2000,"desc":""},
+ {"cat":"Bebidas","name":"Lata de Fanta","price":2000,"desc":""},
+ {"cat":"Bebidas","name":"Coca-Cola de 500 ml","price":2400,"desc":""},
+ {"cat":"Bebidas","name":"Fanta de 500 ml","price":2400,"desc":""},
+ {"cat":"Bebidas","name":"Sprite de 500 ml","price":2400,"desc":""},
+ {"cat":"Bebidas","name":"Latón Quilmes 710 cc","price":3500,"desc":""},
+ {"cat":"Bebidas","name":"Latón Schneider 710 cc","price":3300,"desc":""},
+ {"cat":"Bebidas","name":"Consultar por otras opciones de bebidas 🥤 🍷","price":null,"desc":""}
+];
 const CATS=["Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Platos","Milanesas","Empanadas","Ensaladas","Postres","Bebidas"];
 let active="Promos", cart=[];
 try{const stored=JSON.parse(localStorage.getItem("consumaCart")||"[]");cart=Array.isArray(stored)?stored:[]}catch(e){cart=[];try{localStorage.removeItem("consumaCart")}catch(_){}}
-const ADDONS=[
- {name:"Sin aderezo",price:0},
- {name:"Mayonesa",price:0},
- {name:"Mostaza",price:0},
- {name:"Ketchup",price:0},
- {name:"Salsa golf",price:0},
- 
- 
- {name:"Cheddar extra",price:1000},
- {name:"Bacon extra",price:1000},
-
- {name:"Cebolla caramelizada",price:800}
+const FREE_SAUCES = ["Sin aderezo", "Mayonesa", "Ketchup", "Mostaza"].map(name => ({name, price:0}));
+const SHARED_EXTRAS = [
+ {name:"Cebolla caramelizada",price:1000},
+ {name:"Cheddar extra",price:2000},
+ {name:"Bacon extra",price:3000},
+ {name:"Salsa Consuma",price:800}
 ];
-const CEBOLLA_CARAMELIZADA_EXTRA={name:"Chimichurri",price:800};
-const CRIOLLA_EXTRA={name:"Salsa criolla",price:800};
-const STANDARD_SAUCES=ADDONS;
-const BURGER_SAUCES=ADDONS;
+const BURGER_SAUCES = [...FREE_SAUCES, ...SHARED_EXTRAS, {name:"Medallón extra",price:3000}];
+const SANDWICH_SAUCES = [...FREE_SAUCES, ...SHARED_EXTRAS, {name:"Huevo",price:1000}, {name:"Chimichurri",price:800}, {name:"Salsa criolla",price:800}];
+const FRIES_SAUCES = FREE_SAUCES.filter(option => option.name !== "Mostaza");
 const PROMO_DRINKS=[
  {name:"Sin bebida",price:0},
  {name:"Coca-Cola lata",price:2000},
@@ -89,12 +160,10 @@ function addHalfPizza(name,price){
 }
 
 const ADDON_CATEGORIES=new Set(["Hamburguesas","Papas","Sándwiches","Lomos"]);
-const MEDALLON_CATEGORIES=new Set(["Hamburguesas"]);
 const PLATE_SIDES=[{name:"Papas fritas",price:0},{name:"Ensalada",price:0}];
-const CRIOLLA_CATEGORIES=new Set(["Hamburguesas","Sándwiches","Lomos"]);
 function add(name,price,cat=""){
  const customizable=cat==="Promos"||["Platos","Milanesas","Pollo al horno de barro"].includes(cat)||ADDON_CATEGORIES.has(cat);
- if(customizable){openModifier(name,price,cat);return}
+ if(customizable && !PRODUCTS.some(x=>x.cat===cat && x.name===name && x.sinExtras)){openModifier(name,price,cat);return}
  cart.push({name,price,mods:[],qty:1});saveCart();
 }
 function saveCart(){try{localStorage.setItem("consumaCart",JSON.stringify(cart))}catch(e){}count()}
@@ -103,21 +172,14 @@ function openModifier(name,price,cat){
  document.getElementById("modTitle").textContent=name;
  const comboMode=name==="Combo Consuma";
  const promoMode=cat==="Promos"&&!comboMode;
- const baseSauces=cat==="Hamburguesas"?BURGER_SAUCES:STANDARD_SAUCES;
  const plateMode=["Platos","Milanesas","Pollo al horno de barro"].includes(cat);
- const categorySauces=["Hamburguesas","Sándwiches","Lomos"].includes(cat)?[...baseSauces,{name:"Picante de la casa",price:800}]:baseSauces;
- const sauces=plateMode?PLATE_SIDES:(comboMode?COMBO_DRINKS:(promoMode?PROMO_DRINKS:(CRIOLLA_CATEGORIES.has(cat)?[...categorySauces,CEBOLLA_CARAMELIZADA_EXTRA,CRIOLLA_EXTRA]:categorySauces)));
+ const sauces = plateMode ? PLATE_SIDES : comboMode ? COMBO_DRINKS : promoMode ? PROMO_DRINKS : cat==="Hamburguesas" ? BURGER_SAUCES : cat==="Papas" ? FRIES_SAUCES : SANDWICH_SAUCES;
  const hint=document.querySelector("#modifierModal .modHint");
- if(hint)hint.textContent=plateMode?"Elegí una guarnición":(comboMode?"Elegí la gaseosa de 500 ml incluida":(promoMode?"Agregá una bebida a la promo (opcional)":"Elegí aderezos, extras y potenciadores"));
+ if(hint)hint.textContent=plateMode?"Elegí una guarnición":(comboMode?"Elegí la gaseosa de 500 ml incluida":(promoMode?"Agregá una bebida a la promo (opcional)":"Elegí los aderezos o extras que quieras"));
  const inputType=(comboMode||plateMode)?"radio":"checkbox";
  const inputGroup=comboMode?' name="comboDrink"':(plateMode?' name="plateSide"':"");
  document.getElementById("sauceGrid").innerHTML=sauces.map((x,i)=>`<label class="sauceOpt"><input type="${inputType}"${inputGroup} value="${x.name}" data-price="${x.price}" onchange="toggleSauce(this)" ${i===0?"checked":""}><span>${x.name}${x.price?` · +${money(x.price)}`:""}${x.detail?`<small style="display:block;margin-top:4px;opacity:.75;font-size:.78rem">${x.detail}</small>`:""}</span></label>`).join("");
- document.getElementById("medallonRow").style.display=MEDALLON_CATEGORIES.has(cat)?"flex":"none";
- if(MEDALLON_CATEGORIES.has(cat)){
-   const extra=/(?:\bXL\b|\bgigante\b|Pizza Burger|Pizza lomo|Pizzaburger)/i.test(name)?2500:2000;
-   const mp=document.getElementById("medallonPrice");if(mp)mp.textContent="+"+money(extra);
- }
- document.getElementById("extraMedallon").checked=false;
+ document.getElementById("medallonRow").style.display="none";
  document.getElementById("modifierModal").classList.add("open");
 }
 function toggleSauce(input){
@@ -139,10 +201,6 @@ function confirmModifier(){
  }));
  let mods=selected.map(item=>item.price?`${item.name} +${money(item.price)}`:item.name);
  let price=pending.price+selected.reduce((total,item)=>total+item.price,0);
- if(MEDALLON_CATEGORIES.has(pending.cat)&&document.getElementById("extraMedallon").checked){
- const extra=/(?:\bXL\b|\bgigante\b|Pizza Burger|Pizza lomo|Pizzaburger)/i.test(pending.name)?2500:2000;
- price+=extra;mods.push("Medallón extra +"+money(extra));
-}
  cart.push({name:pending.name,price,mods,qty:1});saveCart();closeModifier();
 }
 function count(){document.getElementById("count").textContent=cart.length}
@@ -541,20 +599,4 @@ nav();render();bindModifierControls();count();tick();setInterval(tick,1000);
  if(target)new MutationObserver(forceCartContrast).observe(target,{subtree:true,childList:true,characterData:true});
  document.addEventListener('click',function(){setTimeout(forceCartContrast,0)},true);
  forceCartContrast();
-})();
-
-
-/* ---- original runtime block ---- */
-
-(function(){
-  const originalOpen = window.openModifier;
-  if(typeof originalOpen === "function"){
-    window.openModifier = function(product){
-      if(product && /(?:burger gigante|pizza ?burger)/i.test(product.name||"")){
-        product.medallonExtra = 2500;
-        product.extraMedallon = 2500;
-      }
-      return originalOpen.apply(this, arguments);
-    };
-  }
 })();
