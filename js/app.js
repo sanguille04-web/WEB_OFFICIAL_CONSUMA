@@ -9,6 +9,10 @@ const PROMOS=[
  {"id":"promo8","n":7,"name":"2 pizzas de muzzarella al molde","price":23000,"img":"./assets/generated/a64437401731e458.webp"}
 ];
 const PRODUCTS=[
+{"cat":"Menú Navideño","name":"Torre de fiambre","price":15000,"desc":"Especial para las fiestas","sinExtras":true},
+{"cat":"Menú Navideño","name":"Pollo relleno","price":27000,"desc":"Especial para las fiestas","sinExtras":true},
+{"cat":"Menú Navideño","name":"Vitel toné","price":17000,"desc":"Especial para las fiestas","sinExtras":true},
+{"cat":"Menú Navideño","name":"Arrollado de pollo","price":12000,"desc":"Especial para las fiestas","sinExtras":true},
  {"cat":"Hamburguesas","name":"Hamburguesa completa XL + fritas","price":13500,"desc":"Pan de papa, medallón de carne de 150 g, jamón, mozzarella, tomate, lechuga, huevo y mayonesa."},
  {"cat":"Hamburguesas","name":"Cheeseburger XL simple + fritas","price":10500,"desc":"Pan de papa, 1 medallón de carne de 150 g, 2 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
  {"cat":"Hamburguesas","name":"Cheeseburger doble XL + fritas","price":14500,"desc":"Pan de papa, 2 medallones de carne de 150 g, 4 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
@@ -94,7 +98,7 @@ const PRODUCTS=[
  {"cat":"Bebidas","name":"Latón Schneider 710 cc","price":3500,"desc":""},
  {"cat":"Bebidas","name":"Consultar por otras opciones de bebidas 🥤🍷","price":null,"desc":""}
 ];
-const CATS=["Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Platos","Milanesas","Empanadas","Ensaladas","Postres","Bebidas"];
+const CATS=["Menú Navideño","Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Platos","Milanesas","Empanadas","Ensaladas","Postres","Bebidas"];
 let active="Promos", cart=[];
 try{const stored=JSON.parse(localStorage.getItem("consumaCart")||"[]");cart=Array.isArray(stored)?stored:[]}catch(e){cart=[];try{localStorage.removeItem("consumaCart")}catch(_){}}
 const FREE_SAUCES = ["Sin aderezo", "Mayonesa", "Ketchup", "Mostaza"].map(name => ({name, price:0}));
@@ -237,7 +241,7 @@ function render(){
    if(!a.length)continue;
    blocks.push(`<section id="sec-${slug(cat)}" class="menuSection"><div class="sectionTitle"><h2>${cat==="Platos"?"Comidas al plato":cat==="Papas"?"Papas fritas":cat}</h2>${quickWhatsAppButton(cat)}</div><div class="goldline"></div>${cat==="Papas"?`<p class="desc"><strong>Importante:</strong> todos los gramajes corresponden al peso de las papas antes de freír.</p>`:""}<div class="grid">${a.map(x=>`<article class="card product"><h3>${x.name}</h3><div class="desc">${x.desc||""}</div><div class="row">${x.price!==null?`<span class="price">${money(x.price)}</span>${x.cat==="Pizzas"&&!/al molde/i.test(x.name)?`<button class="halfBtn" onclick="addHalfPizza('${x.name.replaceAll("'","\\'")}',${x.price})">½ · ${money(halfPrice(x.price))}</button>`:""}<button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'${x.cat.replaceAll("'","\\'")}')">+</button>`:`<span class="soon">CONSULTAR</span>`}</div></article>`).join("")}</div></section>`);
  }
- document.getElementById("content").innerHTML=blocks.join("");
+ document.getElementById("content").innerHTML=blocks.sort((a,b)=>Number(b.includes('id="sec-'+slug("Menú Navideño")+'"'))-Number(a.includes('id="sec-'+slug("Menú Navideño")+'"'))).join("");
  buildBookPager();
  bindAddButtons();
 }
@@ -386,7 +390,7 @@ nav();render();bindModifierControls();count();tick();setInterval(tick,1000);
   }
   function buildQuick(){
     if(document.querySelector(".premiumQuick")) return;
-    const names=["Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Comidas al plato","Milanesas","Empanadas","Bebidas"];
+    const names=["Menú Navideño","Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Comidas al plato","Milanesas","Empanadas","Bebidas"];
     const nav=document.createElement("nav");
     nav.className="premiumQuick";
     nav.setAttribute("aria-label","Accesos rápidos");
