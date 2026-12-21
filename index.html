@@ -166,6 +166,10 @@ html body.compactMenu #sec-promos .card.promo .pbg{aspect-ratio:1.67/1!important
 @media(max-width:650px){html body.compactMenu #sec-promos .card.promo .pcontent{padding:9px!important}
 html body.compactMenu #sec-promos .card.promo .pcontent h3{font-size:14px!important}
 html body.compactMenu #sec-promos .card.promo .pcontent .desc{font-size:11px!important}}
+</style><style id="consuma-carta-continua">
+html body.compactMenu #content>.menuSection{margin:0 0 18px!important}
+html body.compactMenu #content>#combos-navidad{margin:0 0 18px!important}
+html body.compactMenu #content>#pollos-horno{margin:0 0 18px!important}
 </style></head><body>
 <header><div class="top"><div class="brandWrap"><img class="brandLogo" src="./assets/generated/d6634bc2acb4185f.webp" alt="Logo original Consuma"><div class="brand">CONSUMA<small>ALMACÉN · CASA DE COMIDAS</small></div></div><div class="clock"><span id="time"></span><span class="status" id="status" aria-live="polite">ABIERTO</span></div><div class="socialTop">
 <button class="socialBtn waIcon" onclick="openCart()" aria-label="WhatsApp / finalizar pedido" title="WhatsApp / finalizar pedido"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a12.6 12.6 0 0 0-10.8 19.1L3.5 28.5l6.6-1.7A12.7 12.7 0 1 0 16 3Zm0 22.9c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1.1-3.8-.3-.4A10.3 10.3 0 1 1 16 25.9Zm5.7-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.7.1-1.8-.9-3-1.6-4.2-3.7-.3-.6.3-.5.9-1.8.1-.2 0-.4 0-.6l-1-2.5c-.3-.6-.6-.5-.9-.5h-.7c-.2 0-.6.1-1 .5-1.1 1.2-1.5 2.7-1.1 4.3.5 2.4 2.2 4.6 4.3 6.1 2.4 1.8 5.7 2.8 7.6 2 .8-.3 1.7-1.3 1.9-2.2.2-.8.2-1.5.1-1.7-.2-.2-.5-.3-.8-.5Z"/></svg></button>
@@ -245,30 +249,49 @@ document.addEventListener("DOMContentLoaded",function(){
    const isSearching=Boolean(term);
    let visible=0;
    [...content.querySelectorAll(":scope>.menuSection")].forEach(sec=>{
-      const show=isSearching?seasonal||sec.id!=="sec-"+slug("Menú Navideño"):sec.id==="sec-"+slug(selected);
+      const show=seasonal||sec.id!=="sec-"+slug("Menú Navideño");
       hidden(sec,!show);if(show)visible++;
    });
    if(isSearching&&combos&&seasonal&&!combos.hidden){
      let match=0;combos.querySelectorAll(".cn-card").forEach(form=>{const found=form.textContent.toLowerCase().includes(term);hidden(form,!found);if(found)match++});hidden(combos,!match);visible+=match;
    }else if(combos){
      combos.querySelectorAll(".cn-card").forEach(form=>hidden(form,false));
-     const show=selected==="Menú Navideño"&&seasonal&&!combos.hidden;hidden(combos,!show);if(show)visible++;
+     const show=seasonal&&!combos.hidden;hidden(combos,!show);if(show)visible++;
    }
-   const showChicken=isSearching?(term==="pollo"||"pollo al horno de barro".includes(term)&&term.length>=3):selected===chickenCat;
+   const showChicken=isSearching?(term==="pollo"||"pollo al horno de barro".includes(term)&&term.length>=3):true;
    hidden(chicken,!showChicken);if(showChicken)visible++;
    empty.hidden=visible>0;
    navRoot.querySelectorAll("button[data-cat]").forEach(b=>{const on=!isSearching&&b.dataset.cat===selected;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
    category.value=isSearching?"":selected;
  }
+ function arrange(){
+   const promos=document.getElementById("sec-"+slug("Promos"));
+   if(promos)content.prepend(promos);
+   const navidad=document.getElementById("sec-"+slug("Menú Navideño"));
+   if(combos){if(navidad)navidad.after(combos);else content.append(combos);}
+   const plates=document.getElementById("sec-"+slug("Platos"));
+   if(chicken){if(plates)plates.after(chicken);else content.append(chicken);}
+ }
  const oldRender=render;
- render=function(){oldRender();decorate();refresh()};
+ render=function(){
+    // Las secciones estáticas conservan sus eventos y los datos de los formularios.
+    if(combos)main.append(combos);
+    if(chicken)main.append(chicken);
+    oldRender();decorate();arrange();refresh();
+ };
  function choose(cat,scroll){
     if(!categories.includes(cat))return;
     selected=cat;
     if(search.value.trim()){search.value="";render()}else refresh();
-    if(scroll)window.scrollTo({top:0,behavior:"smooth"});
     const button=[...navRoot.querySelectorAll("button[data-cat]")].find(b=>b.dataset.cat===cat);
-    if(button)button.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+    if(button)navRoot.scrollTo({left:Math.max(0,button.offsetLeft-navRoot.offsetLeft-(navRoot.clientWidth-button.offsetWidth)/2),behavior:"smooth"});
+    const target=cat===chickenCat?chicken:document.getElementById("sec-"+slug(cat));
+    if(target)requestAnimationFrame(()=>{
+      const head=document.querySelector("header");
+      const headerPosition=head?getComputedStyle(head).position:"static";
+      const offset=headerPosition==="sticky"||headerPosition==="fixed"?head.getBoundingClientRect().height+10:12;
+      window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:"smooth"});
+    });
  }
  scrollToCat=function(cat){choose(cat,true)};
  const banner=document.querySelector(".festiveBanner a");if(banner)banner.addEventListener("click",e=>{e.preventDefault();choose("Menú Navideño",false)});
@@ -279,6 +302,6 @@ document.addEventListener("DOMContentLoaded",function(){
    else if(hash.startsWith("#sec-")){const cat=categories.find(c=>"#sec-"+slug(c)===hash);if(cat)choose(cat,false)}
  }
  window.addEventListener("hashchange",selectHash);
- decorate();refresh();selectHash();
+ decorate();arrange();refresh();selectHash();
 });
 </script></body></html>
