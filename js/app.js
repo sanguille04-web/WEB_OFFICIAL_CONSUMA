@@ -59,21 +59,21 @@ const PRODUCTS=[
  {"cat":"Milanesas","name":"Milanesa de carne a caballo + fritas o ensalada","price":14500,"desc":"300 g de milanesa de carne con 2 huevos fritos montados."},
  {"cat":"Milanesas","name":"Milanesa de carne a la suiza + fritas o ensalada","price":15500,"desc":"300 g de milanesa de carne, mozzarella y morrón."},
  {"cat":"Milanesas","name":"Milanesa de carne a la napolitana + fritas o ensalada","price":16900,"desc":"300 g de milanesa de carne, mozzarella, jamón, tomate y orégano."},
- {"cat":"Empanadas","name":"Jamón y queso · Unidad","price":1800,"desc":""},
- {"cat":"Empanadas","name":"Jamón y queso · Media docena","price":8000,"desc":""},
- {"cat":"Empanadas","name":"Jamón y queso · Docena","price":15500,"desc":""},
- {"cat":"Empanadas","name":"Carne · Unidad","price":1800,"desc":""},
- {"cat":"Empanadas","name":"Carne · Media docena","price":8000,"desc":""},
- {"cat":"Empanadas","name":"Carne · Docena","price":15500,"desc":""},
- {"cat":"Empanadas","name":"Pollo · Unidad","price":1800,"desc":""},
- {"cat":"Empanadas","name":"Pollo · Media docena","price":8000,"desc":""},
- {"cat":"Empanadas","name":"Pollo · Docena","price":15500,"desc":""},
- {"cat":"Empanadas","name":"Árabe · Unidad","price":2000,"desc":""},
+ {"cat":"Empanadas","name":"Jamón y queso · Unidad","price":1500,"desc":""},
+ {"cat":"Empanadas","name":"Jamón y queso · Media docena","price":8500,"desc":""},
+ {"cat":"Empanadas","name":"Jamón y queso · Docena","price":17000,"desc":""},
+ {"cat":"Empanadas","name":"Carne · Unidad","price":1500,"desc":""},
+ {"cat":"Empanadas","name":"Carne · Media docena","price":8500,"desc":""},
+ {"cat":"Empanadas","name":"Carne · Docena","price":17000,"desc":""},
+ {"cat":"Empanadas","name":"Pollo · Unidad","price":1500,"desc":""},
+ {"cat":"Empanadas","name":"Pollo · Media docena","price":8500,"desc":""},
+ {"cat":"Empanadas","name":"Pollo · Docena","price":17000,"desc":""},
+ {"cat":"Empanadas","name":"Árabe · Unidad","price":1800,"desc":""},
  {"cat":"Empanadas","name":"Árabe · Media docena","price":9000,"desc":""},
- {"cat":"Empanadas","name":"Árabe · Docena","price":17500,"desc":""},
- {"cat":"Empanadas","name":"Bondiola a la cerveza · Unidad","price":2000,"desc":""},
+ {"cat":"Empanadas","name":"Árabe · Docena","price":18000,"desc":""},
+ {"cat":"Empanadas","name":"Bondiola a la cerveza · Unidad","price":1800,"desc":""},
  {"cat":"Empanadas","name":"Bondiola a la cerveza · Media docena","price":9000,"desc":""},
- {"cat":"Empanadas","name":"Bondiola a la cerveza · Docena","price":17500,"desc":""},
+ {"cat":"Empanadas","name":"Bondiola a la cerveza · Docena","price":18000,"desc":""},
  {"cat":"Ensaladas","name":"Ensalada mixta","price":4500,"desc":"Lechuga y tomate."},
  {"cat":"Ensaladas","name":"Ensalada completa","price":5500,"desc":"Lechuga, tomate, zanahoria rallada y huevo duro."},
  {"cat":"Ensaladas","name":"Ensalada César","price":6500,"desc":"160 g de pollo desmechado, lechuga repollada, parmesano, crutones y aderezo César."},
@@ -97,6 +97,16 @@ const PRODUCTS=[
 const CATS=["Menú Navideño","Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Platos","Milanesas","Empanadas","Ensaladas","Postres","Bebidas"];
 let active="Promos", cart=[];
 try{const stored=JSON.parse(localStorage.getItem("consumaCart")||"[]");cart=Array.isArray(stored)?stored:[]}catch(e){cart=[];try{localStorage.removeItem("consumaCart")}catch(_){}}
+// Actualiza únicamente los precios de empanadas y medias pizzas de carritos guardados.
+let priceUpdated=false;
+for(const item of cart){
+ if(!item || typeof item.name!=="string")continue;
+ const product=PRODUCTS.find(p=>p.cat==="Empanadas"&&p.name===item.name);
+ const half=item.name.startsWith("½ ")?PRODUCTS.find(p=>p.cat==="Pizzas"&&p.name===item.name.slice(2)):null;
+ const currentPrice=product?product.price:half?halfPrice(half.price):null;
+ if(currentPrice!==null&&item.price!==currentPrice){item.price=currentPrice;priceUpdated=true;}
+}
+if(priceUpdated){try{localStorage.setItem("consumaCart",JSON.stringify(cart))}catch(e){}}
 const FREE_SAUCES = ["Sin aderezo", "Mayonesa", "Ketchup", "Mostaza"].map(name => ({name, price:0}));
 const SHARED_EXTRAS = [
  {name:"Cebolla caramelizada",price:1000},
@@ -160,7 +170,7 @@ function scrollToCat(cat){
  }else el.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function halfPrice(price){return Math.round(price/2)+(price>=19000?2000:1000)}
+function halfPrice(price){return price/2}
 function addHalfPizza(name,price){
  const hp=halfPrice(price);
  cart.push({name:"½ "+name,price:hp,mods:["Media pizza"],qty:1});
