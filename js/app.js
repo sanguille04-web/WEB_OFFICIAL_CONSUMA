@@ -24,7 +24,7 @@ const PRODUCTS=[
 {"cat":YEAR_MENU,"name":"Pollo relleno","price":30000,"desc":"Jamón, queso, huevo, morrones y zanahoria.","img":"assets/navidad/pollo.webp","sinExtras":true},
 {"cat":YEAR_MENU,"name":"Arrollado de pollo · 500 g","price":15000,"desc":"Jamón, queso, huevo, morrones y zanahoria.","img":"assets/navidad/arrollado.webp","sinExtras":true},
 {"cat":YEAR_MENU,"name":"Torre de fiambres","price":16000,"desc":"Para 2 a 3 personas. Morrones, jamón, queso, lechuga, tomate, huevo, aceitunas y mayonesa.","img":"assets/navidad/torre.webp","sinExtras":true},
-{"cat":YEAR_MENU,"name":"Bondiola rellena","price":30000,"desc":"Cebolla, morrón, jamón, queso y aceitunas.","sinExtras":true},
+{"cat":YEAR_MENU,"name":"Bondiola rellena","price":30000,"desc":"Cebolla, morrón, jamón, queso y aceitunas.","sinExtras":true,"img":"assets/bondiola-rellena.jpg"},
 {"cat":YEAR_MENU,"name":"Sándwiches de miga · Docena","price":25000,"desc":"12 unidades.","sinExtras":true},
  {"cat":"Hamburguesas","name":"Hamburguesa completa XL + fritas sazonadas","price":13500,"desc":"Pan de papa, medallón de 150 g, lechuga, tomate, jamón, muzzarella, huevo y mayonesa."},
  {"cat":"Hamburguesas","name":"Hamburguesa Americana XL + fritas sazonadas","price":15000,"desc":"Pan de papa, medallón de 150 g, doble feta de cheddar en barra Milkaut, doble bacon y mayonesa."},
