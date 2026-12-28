@@ -50,6 +50,8 @@ const PRODUCTS=[
  {"cat":"Sándwiches","name":"Sándwich de milanesa de pollo + fritas","price":13500,"desc":"Pan de la casa, milanesa de pollo de 300 g, lechuga, tomate, huevo, jamón y mayonesa."},
  {"cat":"Sándwiches","name":"Sándwich de milanesa de carne + fritas","price":15900,"desc":"Pan de la casa, milanesa de carne de 250 g, lechuga, tomate, huevo, jamón y mayonesa."},
  {"cat":"Sándwiches","name":"Sándwich de bondiola desmechada + fritas","price":15500,"desc":"Pan de la casa, bondiola desmechada cocinada en cerveza negra y vegetales, lechuga, tomate y mayonesa."},
+ {"cat":"Sándwiches","name":"Sándwich de carne desmechada + fritas","price":15500,"desc":""},
+ {"cat":"Sándwiches","name":"Sándwich de matambre de cerdo a la pizza + fritas","price":14500,"desc":""},
  {"cat":"Lomos","name":"Lomo completo + fritas","price":16900,"desc":"Pan de la casa, 150 g de lomo, mozzarella, jamón cocido, huevo, lechuga, tomate y mayonesa."},
  {"cat":"Lomos","name":"Lomo completo XL + fritas","price":21900,"desc":"Pan de la casa, 250 g de lomo, mozzarella, jamón cocido, huevo, lechuga, tomate y mayonesa."},
  {"cat":"Lomos","name":"Lomo pizza completo XL + fritas","price":24500,"desc":"Pan de la casa, 250 g de lomo, mozzarella, jamón cocido, huevo, lechuga, tomate y mayonesa. Cubierto con mozzarella, aceitunas y morrones."},
@@ -86,8 +88,9 @@ const PRODUCTS=[
  {"cat":"Empanadas","name":"Bondiola a la cerveza · Media docena","price":9000,"desc":""},
  {"cat":"Empanadas","name":"Bondiola a la cerveza · Docena","price":18000,"desc":""},
  {"cat":"Ensaladas","name":"Ensalada mixta","price":4500,"desc":"Lechuga y tomate."},
+ {"cat":"Ensaladas","name":"Ensalada de zanahoria y huevo","price":4500,"desc":""},
  {"cat":"Ensaladas","name":"Ensalada completa","price":5500,"desc":"Lechuga, tomate, zanahoria rallada y huevo duro."},
- {"cat":"Ensaladas","name":"Ensalada César","price":6500,"desc":"160 g de pollo desmechado, lechuga repollada, parmesano, crutones y aderezo César."},
+ {"cat":"Ensaladas","name":"Ensalada César","price":7500,"desc":"160 g de pollo desmechado, lechuga repollada, parmesano, crutones y aderezo César."},
  {"cat":"Postres","name":"Bombón escocés","price":3000,"desc":"Postre helado con cobertura de chocolate."},
  {"cat":"Postres","name":"Flan casero con dulce de leche","price":4000,"desc":"Flan tradicional acompañado con dulce de leche."},
  {"cat":"Postres","name":"Postre Oreo","price":4000,"desc":"Postre cremoso con galletitas Oreo."},
@@ -132,7 +135,7 @@ let priceUpdated=false;
 for(const item of cart){
  if(!item || typeof item.name!=="string")continue;
  const name=previousYearNames.get(item.name)||item.name;
- const product=PRODUCTS.find(p=>(["Empanadas","Platos","Milanesas",YEAR_MENU].includes(p.cat))&&p.name===name);
+ const product=PRODUCTS.find(p=>(["Empanadas","Platos","Milanesas","Ensaladas",YEAR_MENU].includes(p.cat))&&p.name===name);
  if(product&&product.cat!=="Empanadas"&&(item.price!==product.price||name!==item.name)){
    item.name=name;
    yearCartUpdated=priceUpdated=true;
