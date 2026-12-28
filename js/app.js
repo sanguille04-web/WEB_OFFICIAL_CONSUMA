@@ -22,9 +22,9 @@ function yearMenuNotice(){
 const PRODUCTS=[
 {"cat":YEAR_MENU,"name":"Vitel toné · 500 g","price":18000,"desc":"Especial de Año Nuevo","img":"assets/navidad/vitel.png","sinExtras":true},
 {"cat":YEAR_MENU,"name":"Pollo relleno","price":30000,"desc":"Jamón, queso, huevo, morrones y zanahoria.","img":"assets/navidad/pollo.webp","sinExtras":true},
-{"cat":YEAR_MENU,"name":"Arrollado de pollo · 500 g","price":16000,"desc":"Jamón, queso, huevo, morrones y zanahoria.","img":"assets/navidad/arrollado.webp","sinExtras":true},
-{"cat":YEAR_MENU,"name":"Torre de fiambres","price":18000,"desc":"Para 2 a 3 personas. Morrones, jamón, queso, lechuga, tomate, huevo, aceitunas y mayonesa.","img":"assets/navidad/torre.webp","sinExtras":true},
-{"cat":YEAR_MENU,"name":"Bondiola rellena","price":36000,"desc":"Cebolla, morrón, jamón, queso y aceitunas.","sinExtras":true},
+{"cat":YEAR_MENU,"name":"Arrollado de pollo · 500 g","price":15000,"desc":"Jamón, queso, huevo, morrones y zanahoria.","img":"assets/navidad/arrollado.webp","sinExtras":true},
+{"cat":YEAR_MENU,"name":"Torre de fiambres","price":16000,"desc":"Para 2 a 3 personas. Morrones, jamón, queso, lechuga, tomate, huevo, aceitunas y mayonesa.","img":"assets/navidad/torre.webp","sinExtras":true},
+{"cat":YEAR_MENU,"name":"Bondiola rellena","price":30000,"desc":"Cebolla, morrón, jamón, queso y aceitunas.","sinExtras":true},
 {"cat":YEAR_MENU,"name":"Sándwiches de miga · Docena","price":25000,"desc":"12 unidades.","sinExtras":true},
  {"cat":"Hamburguesas","name":"Hamburguesa completa XL + fritas","price":13500,"desc":"Pan de papa, medallón de carne de 150 g, jamón, mozzarella, tomate, lechuga, huevo y mayonesa."},
  {"cat":"Hamburguesas","name":"Cheeseburger XL simple + fritas","price":10500,"desc":"Pan de papa, 1 medallón de carne de 150 g, 2 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
