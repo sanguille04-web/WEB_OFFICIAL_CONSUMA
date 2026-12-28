@@ -87,7 +87,7 @@ const PRODUCTS=[
  {"cat":"Empanadas","name":"Bondiola a la cerveza · Unidad","price":1800,"desc":""},
  {"cat":"Empanadas","name":"Bondiola a la cerveza · Media docena","price":9000,"desc":""},
  {"cat":"Empanadas","name":"Bondiola a la cerveza · Docena","price":18000,"desc":""},
- {"cat":"Ensaladas","name":"Ensalada mixta","price":4500,"desc":"Lechuga y tomate."},
+ {"cat":"Ensaladas","name":"Ensalada mixta","price":4500,"desc":"Lechuga, tomate y cebolla."},
  {"cat":"Ensaladas","name":"Ensalada de zanahoria y huevo","price":4500,"desc":""},
  {"cat":"Ensaladas","name":"Ensalada completa","price":5500,"desc":"Lechuga, tomate, zanahoria rallada y huevo duro."},
  {"cat":"Ensaladas","name":"Ensalada César","price":7500,"desc":"160 g de pollo desmechado, lechuga repollada, parmesano, crutones y aderezo César."},
