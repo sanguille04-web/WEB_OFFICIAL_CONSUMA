@@ -27,7 +27,7 @@ const PRODUCTS=[
 {"cat":YEAR_MENU,"name":"Bondiola rellena","price":30000,"desc":"Cebolla, morrón, jamón, queso y aceitunas.","sinExtras":true},
 {"cat":YEAR_MENU,"name":"Sándwiches de miga · Docena","price":25000,"desc":"12 unidades.","sinExtras":true},
  {"cat":"Hamburguesas","name":"Hamburguesa completa XL + fritas sazonadas","price":13500,"desc":"Pan de papa, medallón de 150 g, lechuga, tomate, jamón, muzzarella, huevo y mayonesa."},
- {"cat":"Hamburguesas","name":"Hamburguesa Americana XL + fritas sazonadas","price":15000,"desc":"Medallón de 150 g, doble feta de cheddar en barra Milkaut, doble bacon y mayonesa."},
+ {"cat":"Hamburguesas","name":"Hamburguesa Americana XL + fritas sazonadas","price":15000,"desc":"Pan de papa, medallón de 150 g, doble feta de cheddar en barra Milkaut, doble bacon y mayonesa."},
  {"cat":"Pizzas","name":"Pizza mozzarella al molde","price":13500,"desc":"250 g de mozzarella, salsa de tomate, orégano y aceitunas verdes."},
  {"cat":"Pizzas","name":"Pizza mozzarella a la piedra","price":14500,"desc":"300 g de mozzarella, salsa de tomate, orégano y aceitunas verdes."},
  {"cat":"Pizzas","name":"Pizza doble mozzarella a la piedra","price":16500,"desc":"400 g de mozzarella, salsa de tomate, orégano y aceitunas negras."},
@@ -61,11 +61,11 @@ const PRODUCTS=[
  {"cat":"Platos","name":"Filet de pollo al limón + fritas o ensalada","price":10000,"desc":""},
  {"cat":"Platos","name":"Filet de pollo a la pizza + fritas o ensalada","price":12000,"desc":""},
  {"cat":"Platos","name":"Matambre de cerdo al limón + fritas o ensalada","price":10000,"desc":""},
- {"cat":"Platos","name":"Matambre de cerdo al limón a la pizza","price":12000,"desc":"","sinExtras":true},
+ {"cat":"Platos","name":"Matambre de cerdo a la pizza + fritas o ensalada","price":12000,"desc":""},
  {"cat":"Platos","name":"Doble costeleta de cerdo + fritas o ensalada","price":12000,"desc":""},
  {"cat":"Platos","name":"Doble costeleta de ternera + fritas o ensalada","price":14000,"desc":""},
  {"cat":"Platos","name":"Sorrentinos de jamón y queso con boloñesa","price":12000,"desc":"","sinExtras":true},
- {"cat":"Platos","name":"Bondiola a la pizza","price":null,"desc":"","sinExtras":true},
+ {"cat":"Platos","name":"Bondiola a la pizza","price":12000,"desc":"","sinExtras":true},
  {"cat":"Milanesas","name":"Milanesa de pollo al limón + fritas o ensalada","price":10000,"desc":""},
  {"cat":"Milanesas","name":"Milanesa de pollo a la napolitana + fritas o ensalada","price":12000,"desc":"300 g de milanesa de pollo, mozzarella, jamón, tomate y orégano."},
  {"cat":"Milanesas","name":"Milanesa de carne al limón + fritas o ensalada","price":12000,"desc":""},
@@ -117,11 +117,11 @@ const retiredItems=new Set([
   "Hamburguesa Americana doble XL + fritas",
   "Hamburguesa Gigante para Compartir (tamaño pizza) + fritas",
   "Pizza Burger para Compartir (tamaño pizza) + fritas",
-  "Matambre de cerdo a la pizza + fritas o ensalada",
   "Milanesa de pollo a caballo + fritas o ensalada",
   "Milanesa de pollo a la suiza + fritas o ensalada",
   "Milanesa de carne a caballo + fritas o ensalada",
-  "Milanesa de carne a la suiza + fritas o ensalada"
+  "Milanesa de carne a la suiza + fritas o ensalada",
+  "Matambre de cerdo al limón a la pizza"
 ]);
 let yearCartUpdated=false;
 const previousYearNames=new Map([
@@ -286,7 +286,7 @@ function render(){
    let a=PRODUCTS.filter(x=>x.cat===cat && (cat===YEAR_MENU?yearMatches(x.name+" "+x.desc+" "+YEAR_MENU,q):(x.name+" "+x.desc).toLowerCase().includes(q)));
    a.sort((a,b)=>(a.price===null)-(b.price===null));
    if(!a.length)continue;
-   blocks.push(`<section id="sec-${slug(cat)}" class="menuSection"><div class="sectionTitle"><h2>${cat==="Platos"?"Comidas al plato":cat==="Papas"?"Papas fritas":cat}</h2>${quickWhatsAppButton(cat)}</div><div class="goldline"></div>${cat===YEAR_MENU?yearMenuNotice():""}${cat==="Papas"?`<p class="desc"><strong>Importante:</strong> todos los gramajes corresponden al peso de las papas antes de freír.</p>`:""}<div class="grid">${a.map(x=>`<article class="card product">${x.img?`<div class="seasonFrame"><img class="seasonPhoto" src="${x.img}" alt="${x.name}" width="600" height="656" decoding="async"></div>`:""}<h3>${x.name}</h3><div class="desc">${x.desc||""}</div><div class="row">${x.price!==null?`<span class="price">${money(x.price)}</span>${x.cat==="Pizzas"&&!/al molde/i.test(x.name)?`<button class="halfBtn" onclick="addHalfPizza('${x.name.replaceAll("'","\\'")}',${x.price})">½ · ${money(halfPrice(x.price))}</button>`:""}<button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'${x.cat.replaceAll("'","\\'")}')">${x.cat===YEAR_MENU?"Agregar al carrito":"+"}</button>`:`${x.cat==="Platos"?`<a class="soon" target="_blank" rel="noopener" href="https://wa.me/${QUICK_WHATSAPP}?text=${encodeURIComponent("¡Hola, Consuma! ¿Qué precio y guarnición tiene la "+x.name.toLowerCase()+"?")}">Consultar por WhatsApp</a>`:`<span class="soon">CONSULTAR</span>`}`}</div></article>`).join("")}</div></section>`);
+   blocks.push(`<section id="sec-${slug(cat)}" class="menuSection"><div class="sectionTitle"><h2>${cat==="Platos"?"Comidas al plato":cat==="Papas"?"Papas fritas":cat}</h2>${quickWhatsAppButton(cat)}</div><div class="goldline"></div>${cat===YEAR_MENU?yearMenuNotice():""}${cat==="Papas"?`<p class="desc"><strong>Importante:</strong> todos los gramajes corresponden al peso de las papas antes de freír.</p>`:""}<div class="grid">${a.map(x=>`<article class="card product">${x.img?`<div class="seasonFrame"><img class="seasonPhoto" src="${x.img}" alt="${x.name}" width="600" height="656" decoding="async"></div>`:""}<h3>${x.name}</h3><div class="desc">${x.desc||""}</div><div class="row">${x.price!==null?`<span class="price">${money(x.price)}</span>${x.cat==="Pizzas"&&!/al molde/i.test(x.name)?`<button class="halfBtn" onclick="addHalfPizza('${x.name.replaceAll("'","\\'")}',${x.price})">½ · ${money(halfPrice(x.price))}</button>`:""}<button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'${x.cat.replaceAll("'","\\'")}')">${x.cat===YEAR_MENU?"Agregar al carrito":"+"}</button>`:`<span class="soon">CONSULTAR</span>`}</div></article>`).join("")}</div></section>`);
  }
  document.getElementById("content").innerHTML=blocks.sort((a,b)=>Number(b.includes('id="sec-'+slug(YEAR_MENU)+'"'))-Number(a.includes('id="sec-'+slug(YEAR_MENU)+'"'))).join("");
  buildBookPager();
