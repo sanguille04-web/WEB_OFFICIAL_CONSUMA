@@ -8,11 +8,18 @@ const PROMOS=[
  {"id":"promo7","n":6,"name":"2 hamburguesas completas XL + fritas","price":23000,"img":"./assets/generated/342abe21e4e319b4.webp","desc":"Medallones de 150 g cada uno"},
  {"id":"promo8","n":7,"name":"2 pizzas de muzzarella al molde","price":23000,"img":"./assets/generated/a64437401731e458.webp"}
 ];
+const YEAR_MENU="Menú de Año Nuevo";
+const yearPhase=document.documentElement.dataset.celebration;
+function yearMenuNotice(){
+ if(yearPhase==="greeting")return "";
+ const title=yearPhase==="booking"?"Reservas hasta el 29 de diciembre":"Consultá disponibilidad por WhatsApp";
+ return '<div class="yearNotice"><strong>'+title+'</strong><span>Retiro el 31 de diciembre · Seña del 50 %</span></div>';
+}
 const PRODUCTS=[
-{"cat":"Menú Navideño","img":"assets/navidad/torre.webp","name":"Torre de fiambre","price":15000,"desc":"Especial para las fiestas","sinExtras":true},
-{"cat":"Menú Navideño","img":"assets/navidad/pollo.webp","name":"Pollo relleno","price":27000,"desc":"Especial para las fiestas","sinExtras":true},
-{"cat":"Menú Navideño","img":"assets/navidad/vitel.png","name":"Vitel toné · 500 g","price":17000,"desc":"Especial para las fiestas","sinExtras":true},
-{"cat":"Menú Navideño","img":"assets/navidad/arrollado.webp","name":"Arrollado de pollo","price":12000,"desc":"Especial para las fiestas","sinExtras":true},
+{"cat":YEAR_MENU,"img":"assets/navidad/torre.webp","name":"Torre de fiambre","price":15000,"desc":"Especial de Año Nuevo","sinExtras":true},
+{"cat":YEAR_MENU,"img":"assets/navidad/pollo.webp","name":"Pollo relleno","price":27000,"desc":"Especial de Año Nuevo","sinExtras":true},
+{"cat":YEAR_MENU,"img":"assets/navidad/vitel.png","name":"Vitel toné · 500 g","price":17000,"desc":"Especial de Año Nuevo","sinExtras":true},
+{"cat":YEAR_MENU,"img":"assets/navidad/arrollado.webp","name":"Arrollado de pollo","price":12000,"desc":"Especial de Año Nuevo","sinExtras":true},
  {"cat":"Hamburguesas","name":"Hamburguesa completa XL + fritas","price":13500,"desc":"Pan de papa, medallón de carne de 150 g, jamón, mozzarella, tomate, lechuga, huevo y mayonesa."},
  {"cat":"Hamburguesas","name":"Cheeseburger XL simple + fritas","price":10500,"desc":"Pan de papa, 1 medallón de carne de 150 g, 2 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
  {"cat":"Hamburguesas","name":"Cheeseburger doble XL + fritas","price":14500,"desc":"Pan de papa, 2 medallones de carne de 150 g, 4 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
@@ -94,7 +101,7 @@ const PRODUCTS=[
  {"cat":"Bebidas","name":"Latón Schneider 710 cc","price":3500,"desc":""},
  {"cat":"Bebidas","name":"Consultar por otras opciones de bebidas 🥤🍷","price":null,"desc":""}
 ];
-const CATS=["Menú Navideño","Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Platos","Milanesas","Empanadas","Ensaladas","Postres","Bebidas"];
+const CATS=[...(yearPhase?[YEAR_MENU]:[]),"Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Platos","Milanesas","Empanadas","Ensaladas","Postres","Bebidas"];
 let active="Promos", cart=[];
 try{const stored=JSON.parse(localStorage.getItem("consumaCart")||"[]");cart=Array.isArray(stored)?stored:[]}catch(e){cart=[];try{localStorage.removeItem("consumaCart")}catch(_){}}
 // Actualiza únicamente los precios de empanadas y medias pizzas de carritos guardados.
@@ -239,15 +246,15 @@ function render(){
  let blocks=[];
  const pp=PROMOS.filter(x=>(x.name+" "+(x.desc||"")+" "+(x.label||"")+" "+(x.note||"")).toLowerCase().includes(q));
  if(pp.length){
-   blocks.push(`<section id="sec-${slug("Promos")}" class="menuSection"><div class="sectionTitle"><h2>Promociones y combos</h2>${quickWhatsAppButton("Promociones y combos")}</div><div class="goldline"></div><p class="desc">Las promociones no incluyen bebidas. </p><div class="grid">${pp.map(x=>`<article class="card promo"><div class="pbg promo-bg-${x.id.slice(5)}">${promoMedia(x)}</div><div class="pcontent"><span class="pill">${x.label||`Promo ${x.n}`}</span><h3>${x.name}</h3>${x.desc?`<div class="desc">${x.desc}</div>`:""}${x.note?`<div class="desc">${x.note}</div>`:""}<div class="row"><span class="price">${money(x.price)}</span><button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'Promos')">${x.cat==="Menú Navideño"?"Agregar al carrito":"+"}</button></div></div></article>`).join("")}</div></section>`);
+   blocks.push(`<section id="sec-${slug("Promos")}" class="menuSection"><div class="sectionTitle"><h2>Promociones y combos</h2>${quickWhatsAppButton("Promociones y combos")}</div><div class="goldline"></div><p class="desc">Las promociones no incluyen bebidas. </p><div class="grid">${pp.map(x=>`<article class="card promo"><div class="pbg promo-bg-${x.id.slice(5)}">${promoMedia(x)}</div><div class="pcontent"><span class="pill">${x.label||`Promo ${x.n}`}</span><h3>${x.name}</h3>${x.desc?`<div class="desc">${x.desc}</div>`:""}${x.note?`<div class="desc">${x.note}</div>`:""}<div class="row"><span class="price">${money(x.price)}</span><button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'Promos')">${x.cat===YEAR_MENU?"Agregar al carrito":"+"}</button></div></div></article>`).join("")}</div></section>`);
  }
  for(const cat of CATS.filter(c=>c!=="Promos")){
-   let a=PRODUCTS.filter(x=>x.cat===cat && (x.name+" "+x.desc).toLowerCase().includes(q));
+   let a=PRODUCTS.filter(x=>x.cat===cat && (x.name+" "+x.desc+(cat===YEAR_MENU?" año nuevo ano nuevo":"")).toLowerCase().includes(q));
    a.sort((a,b)=>(a.price===null)-(b.price===null));
    if(!a.length)continue;
-   blocks.push(`<section id="sec-${slug(cat)}" class="menuSection"><div class="sectionTitle"><h2>${cat==="Platos"?"Comidas al plato":cat==="Papas"?"Papas fritas":cat}</h2>${quickWhatsAppButton(cat)}</div><div class="goldline"></div>${cat==="Menú Navideño"?`<div style="padding:14px;margin:12px 0;border:1px solid #b98b38;border-radius:12px;background:#211b15;color:#fff"><strong style="color:#f4c84e">Reservas para las fiestas · Cupos limitados</strong><p>Navidad: hasta el 22 de diciembre. Año Nuevo: hasta el 29 de diciembre.</p><p>Confirmá tu reserva con una seña del 50%. Coordiná el horario de retiro por WhatsApp.</p></div>`:""}${cat==="Papas"?`<p class="desc"><strong>Importante:</strong> todos los gramajes corresponden al peso de las papas antes de freír.</p>`:""}<div class="grid">${a.map(x=>`<article class="card product">${x.img?`<img class="navidadFoto" src="${x.img}" alt="${x.name}" width="600" height="656" decoding="async">`:""}<h3>${x.name}</h3><div class="desc">${x.desc||""}</div><div class="row">${x.price!==null?`<span class="price">${money(x.price)}</span>${x.cat==="Pizzas"&&!/al molde/i.test(x.name)?`<button class="halfBtn" onclick="addHalfPizza('${x.name.replaceAll("'","\\'")}',${x.price})">½ · ${money(halfPrice(x.price))}</button>`:""}<button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'${x.cat.replaceAll("'","\\'")}')">${x.cat==="Menú Navideño"?"Agregar al carrito":"+"}</button>`:`<span class="soon">CONSULTAR</span>`}</div></article>`).join("")}</div></section>`);
+   blocks.push(`<section id="sec-${slug(cat)}" class="menuSection"><div class="sectionTitle"><h2>${cat==="Platos"?"Comidas al plato":cat==="Papas"?"Papas fritas":cat}</h2>${quickWhatsAppButton(cat)}</div><div class="goldline"></div>${cat===YEAR_MENU?yearMenuNotice():""}${cat==="Papas"?`<p class="desc"><strong>Importante:</strong> todos los gramajes corresponden al peso de las papas antes de freír.</p>`:""}<div class="grid">${a.map(x=>`<article class="card product">${x.img?`<div class="seasonFrame"><img class="seasonPhoto" src="${x.img}" alt="${x.name}" width="600" height="656" decoding="async"></div>`:""}<h3>${x.name}</h3><div class="desc">${x.desc||""}</div><div class="row">${x.price!==null?`<span class="price">${money(x.price)}</span>${x.cat==="Pizzas"&&!/al molde/i.test(x.name)?`<button class="halfBtn" onclick="addHalfPizza('${x.name.replaceAll("'","\\'")}',${x.price})">½ · ${money(halfPrice(x.price))}</button>`:""}<button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'${x.cat.replaceAll("'","\\'")}')">${x.cat===YEAR_MENU?"Agregar al carrito":"+"}</button>`:`<span class="soon">CONSULTAR</span>`}</div></article>`).join("")}</div></section>`);
  }
- document.getElementById("content").innerHTML=blocks.sort((a,b)=>Number(b.includes('id="sec-'+slug("Menú Navideño")+'"'))-Number(a.includes('id="sec-'+slug("Menú Navideño")+'"'))).join("");
+ document.getElementById("content").innerHTML=blocks.sort((a,b)=>Number(b.includes('id="sec-'+slug(YEAR_MENU)+'"'))-Number(a.includes('id="sec-'+slug(YEAR_MENU)+'"'))).join("");
  buildBookPager();
  bindAddButtons();
 }
@@ -396,7 +403,7 @@ nav();render();bindModifierControls();count();tick();setInterval(tick,1000);
   }
   function buildQuick(){
     if(document.querySelector(".premiumQuick")) return;
-    const names=["Menú Navideño","Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Comidas al plato","Milanesas","Empanadas","Bebidas"];
+    const names=[...(yearPhase?[YEAR_MENU]:[]),"Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Comidas al plato","Milanesas","Empanadas","Bebidas"];
     const nav=document.createElement("nav");
     nav.className="premiumQuick";
     nav.setAttribute("aria-label","Accesos rápidos");

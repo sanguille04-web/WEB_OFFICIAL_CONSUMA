@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 220">
+ <defs>
+  <radialGradient id="glow">
+   <stop stop-color="#fffdea"/><stop offset=".04" stop-color="#ffedbb" stop-opacity=".85"/>
+   <stop offset=".15" stop-color="#ffbb54" stop-opacity=".33"/><stop offset=".5" stop-color="#ff8836" stop-opacity=".09"/><stop offset="1" stop-color="#df7532" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-98">
+   <stop stop-color="#fff4c8"/><stop offset=".35" stop-color="#eb9736" stop-opacity=".22"/>
+   <stop offset=".73" stop-color="#ffd581"/><stop offset="1" stop-color="#fff8d3"/>
+  </linearGradient>
+  <path id="star" d="M0-10Q.6-1 7 0Q.6 1 0 10Q-.6 1-7 0Q-.6-1 0-10" fill="#fff5ce"/>
+  <g id="rays" fill="none" stroke-linecap="round">
+   <path stroke="url(#trail)" stroke-width="1.6" d="M0-8Q-2-62 2-89M3-94l.6-2M7-19Q25-67 34-76"/>
+   <path stroke="url(#trail)" stroke-width="1.1" d="M1-4Q4-47 15-69M2-13Q16-57 29-95M9-14Q37-65 52-84"/>
+   <path stroke="#ffe8ab" stroke-width="1.8" d="M4-31l.3-1M5-37l1-5M14-53l.5-1M20-74l3-8M26-90l.5-1M33-54l3-5M42-71l.2-.3M49-94l1-2"/>
+   <path stroke="#ffc36e" stroke-dasharray="1 5 2 5 1 8" opacity=".84" d="M1-5Q22-77 19-112M8-36L19-114M4-12L32-62M12-11L62-103M0-8L-6-76"/>
+  </g>
+  <g id="burst">
+   <circle r="104" fill="url(#glow)"/>
+   <use xlink:href="#rays" transform="rotate(0) scale(1)"/>
+   <use xlink:href="#rays" transform="rotate(30) scale(0.89)"/>
+   <use xlink:href="#rays" transform="rotate(60) scale(1.06)"/>
+   <use xlink:href="#rays" transform="rotate(90) scale(0.94)"/>
+   <use xlink:href="#rays" transform="rotate(120) scale(1.03)"/>
+   <use xlink:href="#rays" transform="rotate(150) scale(1)"/>
+   <use xlink:href="#rays" transform="rotate(180) scale(0.89)"/>
+   <use xlink:href="#rays" transform="rotate(210) scale(1.06)"/>
+   <use xlink:href="#rays" transform="rotate(240) scale(0.94)"/>
+   <use xlink:href="#rays" transform="rotate(270) scale(1.03)"/>
+   <use xlink:href="#rays" transform="rotate(300) scale(1)"/>
+   <use xlink:href="#rays" transform="rotate(330) scale(0.89)"/>
+   <circle r="32" fill="url(#glow)"/><use xlink:href="#star"/>
+  </g>
+ </defs>
+ <use xlink:href="#burst" transform="translate(109 103) scale(1.03)"/>
+ <use xlink:href="#burst" transform="translate(263 37) scale(.49)" opacity=".72"/>
+ <use xlink:href="#burst" transform="translate(208 200) scale(.58)" opacity=".78"/>
+ <path d="M72 230Q78 180 107 115M238 230Q268 147 263 44" stroke="#f7ba63" stroke-width="1.3" fill="none" stroke-dasharray="1 5" stroke-linecap="round" opacity=".7"/>
+ <g fill="#efb961">
+  <circle cx="294" cy="139" r="1.9"/><circle cx="253" cy="98" r="1"/><circle cx="84" cy="193" r="1.8"/><circle cx="209" cy="44" r="1.5"/><circle cx="181" cy="23" r="2"/>
+  <circle cx="290" cy="105" r="1.5"/><circle cx="299" cy="163" r="1.2"/><circle cx="45" cy="19" r="1.5"/>
+ </g>
+ <use xlink:href="#star" transform="translate(207 71) scale(.82)"/>
+ <use xlink:href="#star" transform="translate(269 127) scale(.56)"/>
+ <use xlink:href="#star" transform="translate(26 153) scale(.78)"/>
+ <use xlink:href="#star" transform="translate(131 39) scale(.61)"/>
+ <use xlink:href="#star" transform="translate(159 163) scale(.62)"/>
+ <use xlink:href="#star" transform="translate(317 78) scale(.43)"/>
+</svg>
