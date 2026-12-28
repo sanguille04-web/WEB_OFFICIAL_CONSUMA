@@ -110,6 +110,23 @@ html.newYear body.compactMenu #compactCategory option {background-color:#152138!
   background:#1b2944;border-radius:0 9px 9px 0;font-size:15px;line-height:1.35;
 }
 .yearNotice strong{color:var(--champagne)}
+html.newYear body.compactMenu #sec-menu-de-ano-nuevo .card.product .desc {
+  font-size:14px!important;line-height:1.42!important;color:#eee8dd!important;
+  display:block!important;overflow:visible!important;max-height:none!important;
+}
+html.newYear body.compactMenu #sec-menu-de-ano-nuevo .card.product:not(:has(.seasonFrame)) {
+  background:linear-gradient(105deg,#192943,#141d31)!important;
+  border-top:2px solid #e8be74!important;
+}
+@media(min-width:951px){
+  html.newYear body.compactMenu #sec-menu-de-ano-nuevo .grid:has(>.card:nth-child(6))>.card:nth-child(n+5) {grid-column:span 2}
+}
+@media(min-width:651px) and (max-width:950px){
+  html.newYear body.compactMenu #sec-menu-de-ano-nuevo .grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:650px){
+  html.newYear body.compactMenu #sec-menu-de-ano-nuevo .card.product .desc {font-size:12px!important}
+}
 /* Encuadre sobre los platos, por debajo de los adornos de las fotos originales. */
 .newYear .seasonFrame {overflow:hidden;position:relative;aspect-ratio:1.58;border-radius:11px;margin-bottom:6px}
 html.newYear body.compactMenu #content .card.product .seasonFrame .seasonPhoto {

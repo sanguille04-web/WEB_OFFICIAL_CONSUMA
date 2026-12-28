@@ -10,16 +10,22 @@ const PROMOS=[
 ];
 const YEAR_MENU="Menú de Año Nuevo";
 const yearPhase=document.documentElement.dataset.celebration;
+function yearMatches(text,term){
+ const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ return fold(text).includes(fold(term));
+}
 function yearMenuNotice(){
  if(yearPhase==="greeting")return "";
  const title=yearPhase==="booking"?"Reservas hasta el 29 de diciembre":"Consultá disponibilidad por WhatsApp";
  return '<div class="yearNotice"><strong>'+title+'</strong><span>Retiro el 31 de diciembre · Seña del 50 %</span></div>';
 }
 const PRODUCTS=[
-{"cat":YEAR_MENU,"img":"assets/navidad/torre.webp","name":"Torre de fiambre","price":15000,"desc":"Especial de Año Nuevo","sinExtras":true},
-{"cat":YEAR_MENU,"img":"assets/navidad/pollo.webp","name":"Pollo relleno","price":27000,"desc":"Especial de Año Nuevo","sinExtras":true},
-{"cat":YEAR_MENU,"img":"assets/navidad/vitel.png","name":"Vitel toné · 500 g","price":17000,"desc":"Especial de Año Nuevo","sinExtras":true},
-{"cat":YEAR_MENU,"img":"assets/navidad/arrollado.webp","name":"Arrollado de pollo","price":12000,"desc":"Especial de Año Nuevo","sinExtras":true},
+{"cat":YEAR_MENU,"name":"Vitel toné · 500 g","price":18000,"desc":"Especial de Año Nuevo","img":"assets/navidad/vitel.png","sinExtras":true},
+{"cat":YEAR_MENU,"name":"Pollo relleno","price":30000,"desc":"Jamón, queso, huevo, morrones y zanahoria.","img":"assets/navidad/pollo.webp","sinExtras":true},
+{"cat":YEAR_MENU,"name":"Arrollado de pollo · 500 g","price":16000,"desc":"Jamón, queso, huevo, morrones y zanahoria.","img":"assets/navidad/arrollado.webp","sinExtras":true},
+{"cat":YEAR_MENU,"name":"Torre de fiambres","price":18000,"desc":"Para 2 a 3 personas. Morrones, jamón, queso, lechuga, tomate, huevo, aceitunas y mayonesa.","img":"assets/navidad/torre.webp","sinExtras":true},
+{"cat":YEAR_MENU,"name":"Bondiola rellena","price":36000,"desc":"Cebolla, morrón, jamón, queso y aceitunas.","sinExtras":true},
+{"cat":YEAR_MENU,"name":"Sándwiches de miga · Docena","price":25000,"desc":"12 unidades.","sinExtras":true},
  {"cat":"Hamburguesas","name":"Hamburguesa completa XL + fritas","price":13500,"desc":"Pan de papa, medallón de carne de 150 g, jamón, mozzarella, tomate, lechuga, huevo y mayonesa."},
  {"cat":"Hamburguesas","name":"Cheeseburger XL simple + fritas","price":10500,"desc":"Pan de papa, 1 medallón de carne de 150 g, 2 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
  {"cat":"Hamburguesas","name":"Cheeseburger doble XL + fritas","price":14500,"desc":"Pan de papa, 2 medallones de carne de 150 g, 4 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
@@ -104,11 +110,21 @@ const PRODUCTS=[
 const CATS=[...(yearPhase?[YEAR_MENU]:[]),"Promos","Hamburguesas","Pizzas","Papas","Sándwiches","Lomos","Platos","Milanesas","Empanadas","Ensaladas","Postres","Bebidas"];
 let active="Promos", cart=[];
 try{const stored=JSON.parse(localStorage.getItem("consumaCart")||"[]");cart=Array.isArray(stored)?stored:[]}catch(e){cart=[];try{localStorage.removeItem("consumaCart")}catch(_){}}
-// Actualiza únicamente los precios de empanadas y medias pizzas de carritos guardados.
+// Los pedidos ya enviados quedan intactos. Sincronizar los ítems de carritos locales.
+let yearCartUpdated=false;
+const previousYearNames=new Map([
+ ["Torre de fiambre","Torre de fiambres"],
+ ["Arrollado de pollo","Arrollado de pollo · 500 g"]
+]);
 let priceUpdated=false;
 for(const item of cart){
  if(!item || typeof item.name!=="string")continue;
- const product=PRODUCTS.find(p=>p.cat==="Empanadas"&&p.name===item.name);
+ const name=previousYearNames.get(item.name)||item.name;
+ const product=PRODUCTS.find(p=>(p.cat==="Empanadas"||p.cat===YEAR_MENU)&&p.name===name);
+ if(product?.cat===YEAR_MENU&&(item.price!==product.price||name!==item.name)){
+   item.name=name;
+   yearCartUpdated=priceUpdated=true;
+ }
  const half=item.name.startsWith("½ ")?PRODUCTS.find(p=>p.cat==="Pizzas"&&p.name===item.name.slice(2)):null;
  const currentPrice=product?product.price:half?halfPrice(half.price):null;
  if(currentPrice!==null&&item.price!==currentPrice){item.price=currentPrice;priceUpdated=true;}
@@ -143,6 +159,12 @@ let pending=null;
 const money=n=>"$"+Number(n||0).toLocaleString("es-AR");
 const QUICK_WHATSAPP="542664576554";
 function quickWhatsAppLink(category){
+ if(category===YEAR_MENU){
+   const request=yearPhase==="booking"?"Quiero reservar":"Quisiera consultar disponibilidad para";
+   const date=yearPhase==="greeting"?"":" con retiro el 31/12";
+   const text="¡Hola, Consuma! "+request+" el menú de Año Nuevo"+date+".\nPedido: ";
+   return "https://wa.me/"+QUICK_WHATSAPP+"?text="+encodeURIComponent(text);
+ }
  const message=["Hola! Quiero pedir 👇","","Pedido : ","Dirección o retiro:","Forma de pago:","Observacion:"].join("\n");
  return `https://wa.me/${QUICK_WHATSAPP}?text=${encodeURIComponent(message)}`;
 }
@@ -249,7 +271,7 @@ function render(){
    blocks.push(`<section id="sec-${slug("Promos")}" class="menuSection"><div class="sectionTitle"><h2>Promociones y combos</h2>${quickWhatsAppButton("Promociones y combos")}</div><div class="goldline"></div><p class="desc">Las promociones no incluyen bebidas. </p><div class="grid">${pp.map(x=>`<article class="card promo"><div class="pbg promo-bg-${x.id.slice(5)}">${promoMedia(x)}</div><div class="pcontent"><span class="pill">${x.label||`Promo ${x.n}`}</span><h3>${x.name}</h3>${x.desc?`<div class="desc">${x.desc}</div>`:""}${x.note?`<div class="desc">${x.note}</div>`:""}<div class="row"><span class="price">${money(x.price)}</span><button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'Promos')">${x.cat===YEAR_MENU?"Agregar al carrito":"+"}</button></div></div></article>`).join("")}</div></section>`);
  }
  for(const cat of CATS.filter(c=>c!=="Promos")){
-   let a=PRODUCTS.filter(x=>x.cat===cat && (x.name+" "+x.desc+(cat===YEAR_MENU?" año nuevo ano nuevo":"")).toLowerCase().includes(q));
+   let a=PRODUCTS.filter(x=>x.cat===cat && (cat===YEAR_MENU?yearMatches(x.name+" "+x.desc+" "+YEAR_MENU,q):(x.name+" "+x.desc).toLowerCase().includes(q)));
    a.sort((a,b)=>(a.price===null)-(b.price===null));
    if(!a.length)continue;
    blocks.push(`<section id="sec-${slug(cat)}" class="menuSection"><div class="sectionTitle"><h2>${cat==="Platos"?"Comidas al plato":cat==="Papas"?"Papas fritas":cat}</h2>${quickWhatsAppButton(cat)}</div><div class="goldline"></div>${cat===YEAR_MENU?yearMenuNotice():""}${cat==="Papas"?`<p class="desc"><strong>Importante:</strong> todos los gramajes corresponden al peso de las papas antes de freír.</p>`:""}<div class="grid">${a.map(x=>`<article class="card product">${x.img?`<div class="seasonFrame"><img class="seasonPhoto" src="${x.img}" alt="${x.name}" width="600" height="656" decoding="async"></div>`:""}<h3>${x.name}</h3><div class="desc">${x.desc||""}</div><div class="row">${x.price!==null?`<span class="price">${money(x.price)}</span>${x.cat==="Pizzas"&&!/al molde/i.test(x.name)?`<button class="halfBtn" onclick="addHalfPizza('${x.name.replaceAll("'","\\'")}',${x.price})">½ · ${money(halfPrice(x.price))}</button>`:""}<button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'${x.cat.replaceAll("'","\\'")}')">${x.cat===YEAR_MENU?"Agregar al carrito":"+"}</button>`:`<span class="soon">CONSULTAR</span>`}</div></article>`).join("")}</div></section>`);
@@ -284,6 +306,8 @@ function changeQty(i,delta){
 }
 function cartTotal(){return cart.reduce((sum,x)=>sum+(x.price||0)*(x.qty||1),0)}
 function renderCart(){
+ const priceNote=document.getElementById("yearCartUpdate");
+ if(priceNote)priceNote.hidden=!(yearCartUpdated&&cart.some(i=>PRODUCTS.some(p=>p.cat===YEAR_MENU&&p.name===i.name)));
  const el=document.getElementById("cartItems");
  if(!cart.length){el.innerHTML="<p>Tu pedido está vacío.</p>";updateOrderTotals();return}
  el.innerHTML=cart.map((x,i)=>`<div class="ci">
