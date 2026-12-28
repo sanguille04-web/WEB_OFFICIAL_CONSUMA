@@ -26,13 +26,8 @@ const PRODUCTS=[
 {"cat":YEAR_MENU,"name":"Torre de fiambres","price":16000,"desc":"Para 2 a 3 personas. Morrones, jamón, queso, lechuga, tomate, huevo, aceitunas y mayonesa.","img":"assets/navidad/torre.webp","sinExtras":true},
 {"cat":YEAR_MENU,"name":"Bondiola rellena","price":30000,"desc":"Cebolla, morrón, jamón, queso y aceitunas.","sinExtras":true},
 {"cat":YEAR_MENU,"name":"Sándwiches de miga · Docena","price":25000,"desc":"12 unidades.","sinExtras":true},
- {"cat":"Hamburguesas","name":"Hamburguesa completa XL + fritas","price":13500,"desc":"Pan de papa, medallón de carne de 150 g, jamón, mozzarella, tomate, lechuga, huevo y mayonesa."},
- {"cat":"Hamburguesas","name":"Cheeseburger XL simple + fritas","price":10500,"desc":"Pan de papa, 1 medallón de carne de 150 g, 2 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
- {"cat":"Hamburguesas","name":"Cheeseburger doble XL + fritas","price":14500,"desc":"Pan de papa, 2 medallones de carne de 150 g, 4 fetas de cheddar, cebolla caramelizada, mayonesa y ketchup."},
- {"cat":"Hamburguesas","name":"Hamburguesa Americana simple XL + fritas","price":13000,"desc":"Pan de papa, 1 medallón de carne de 150 g, 2 fetas de cheddar, bacon, cebolla caramelizada, mayonesa y salsa Consuma."},
- {"cat":"Hamburguesas","name":"Hamburguesa Americana doble XL + fritas","price":15900,"desc":"Pan de papa, 2 medallones de carne de 150 g, 4 fetas de cheddar, bacon, cebolla caramelizada, mayonesa y salsa Consuma."},
- {"cat":"Hamburguesas","name":"Hamburguesa Gigante para Compartir (tamaño pizza) + fritas","price":31500,"desc":"Rinde 8 porciones. Pan de la casa, 750 g de carne, jamón, mozzarella, huevo, lechuga y tomate. Sin extras.","sinExtras":true},
- {"cat":"Hamburguesas","name":"Pizza Burger para Compartir (tamaño pizza) + fritas","price":34000,"desc":"Rinde 8 porciones. Pan de la casa, 750 g de carne, jamón, mozzarella, huevo, lechuga y tomate. Cubierta con mozzarella derretida, aceitunas verdes y morrones. Sin extras.","sinExtras":true},
+ {"cat":"Hamburguesas","name":"Hamburguesa completa XL + fritas sazonadas","price":13500,"desc":"Pan de papa, medallón de 150 g, lechuga, tomate, jamón, muzzarella, huevo y mayonesa."},
+ {"cat":"Hamburguesas","name":"Hamburguesa Americana XL + fritas sazonadas","price":15000,"desc":"Medallón de 150 g, doble feta de cheddar en barra Milkaut, doble bacon y mayonesa."},
  {"cat":"Pizzas","name":"Pizza mozzarella al molde","price":13500,"desc":"250 g de mozzarella, salsa de tomate, orégano y aceitunas verdes."},
  {"cat":"Pizzas","name":"Pizza mozzarella a la piedra","price":14500,"desc":"300 g de mozzarella, salsa de tomate, orégano y aceitunas verdes."},
  {"cat":"Pizzas","name":"Pizza doble mozzarella a la piedra","price":16500,"desc":"400 g de mozzarella, salsa de tomate, orégano y aceitunas negras."},
@@ -63,15 +58,18 @@ const PRODUCTS=[
  {"cat":"Lomos","name":"Lomo pizza americano XL + fritas","price":25900,"desc":"Pan de la casa, 250 g de lomo, panceta ahumada, cheddar líquido, huevo, mozzarella y salsa Consuma. Cubierto con mozzarella, aceitunas y morrones."},
  {"cat":"Lomos","name":"Lomo gigante para compartir (tamaño pizza) + fritas","price":35900,"desc":"Rinde 8 porciones. Pan de la casa, 500 g de lomo, mozzarella, jamón, huevo, lechuga, tomate y mayonesa. Sin extras.","sinExtras":true},
  {"cat":"Lomos","name":"Pizza lomo para compartir (tamaño pizza) + fritas","price":39900,"desc":"Rinde 8 porciones. Pan de la casa, 500 g de lomo, mozzarella, jamón, huevo, lechuga, tomate y mayonesa. Cubierto con mozzarella, aceitunas y morrones. Sin extras.","sinExtras":true},
- {"cat":"Platos","name":"Matambre de cerdo a la pizza + fritas o ensalada","price":12500,"desc":""},
- {"cat":"Platos","name":"Filet de pollo al limón + fritas o ensalada","price":9500,"desc":""},
- {"cat":"Platos","name":"Filet de pollo a la pizza + fritas o ensalada","price":11900,"desc":""},
- {"cat":"Milanesas","name":"Milanesa de pollo a caballo + fritas o ensalada","price":13900,"desc":"300 g de milanesa de pollo con 2 huevos fritos montados."},
- {"cat":"Milanesas","name":"Milanesa de pollo a la suiza + fritas o ensalada","price":14500,"desc":"300 g de milanesa de pollo, mozzarella y morrón rojo."},
- {"cat":"Milanesas","name":"Milanesa de pollo a la napolitana + fritas o ensalada","price":15500,"desc":"300 g de milanesa de pollo, mozzarella, jamón, tomate y orégano."},
- {"cat":"Milanesas","name":"Milanesa de carne a caballo + fritas o ensalada","price":14500,"desc":"300 g de milanesa de carne con 2 huevos fritos montados."},
- {"cat":"Milanesas","name":"Milanesa de carne a la suiza + fritas o ensalada","price":15500,"desc":"300 g de milanesa de carne, mozzarella y morrón."},
- {"cat":"Milanesas","name":"Milanesa de carne a la napolitana + fritas o ensalada","price":16900,"desc":"300 g de milanesa de carne, mozzarella, jamón, tomate y orégano."},
+ {"cat":"Platos","name":"Filet de pollo al limón + fritas o ensalada","price":10000,"desc":""},
+ {"cat":"Platos","name":"Filet de pollo a la pizza + fritas o ensalada","price":12000,"desc":""},
+ {"cat":"Platos","name":"Matambre de cerdo al limón + fritas o ensalada","price":10000,"desc":""},
+ {"cat":"Platos","name":"Matambre de cerdo al limón a la pizza","price":12000,"desc":"","sinExtras":true},
+ {"cat":"Platos","name":"Doble costeleta de cerdo + fritas o ensalada","price":12000,"desc":""},
+ {"cat":"Platos","name":"Doble costeleta de ternera + fritas o ensalada","price":14000,"desc":""},
+ {"cat":"Platos","name":"Sorrentinos de jamón y queso con boloñesa","price":12000,"desc":"","sinExtras":true},
+ {"cat":"Platos","name":"Bondiola a la pizza","price":null,"desc":"","sinExtras":true},
+ {"cat":"Milanesas","name":"Milanesa de pollo al limón + fritas o ensalada","price":10000,"desc":""},
+ {"cat":"Milanesas","name":"Milanesa de pollo a la napolitana + fritas o ensalada","price":12000,"desc":"300 g de milanesa de pollo, mozzarella, jamón, tomate y orégano."},
+ {"cat":"Milanesas","name":"Milanesa de carne al limón + fritas o ensalada","price":12000,"desc":""},
+ {"cat":"Milanesas","name":"Milanesa de carne a la napolitana + fritas o ensalada","price":14000,"desc":"300 g de milanesa de carne, mozzarella, jamón, tomate y orégano."},
  {"cat":"Empanadas","name":"Jamón y queso · Unidad","price":1500,"desc":""},
  {"cat":"Empanadas","name":"Jamón y queso · Media docena","price":8500,"desc":""},
  {"cat":"Empanadas","name":"Jamón y queso · Docena","price":17000,"desc":""},
@@ -111,6 +109,20 @@ const CATS=[...(yearPhase?[YEAR_MENU]:[]),"Promos","Hamburguesas","Pizzas","Papa
 let active="Promos", cart=[];
 try{const stored=JSON.parse(localStorage.getItem("consumaCart")||"[]");cart=Array.isArray(stored)?stored:[]}catch(e){cart=[];try{localStorage.removeItem("consumaCart")}catch(_){}}
 // Los pedidos ya enviados quedan intactos. Sincronizar los ítems de carritos locales.
+const retiredItems=new Set([
+  "Hamburguesa completa XL + fritas",
+  "Cheeseburger XL simple + fritas",
+  "Cheeseburger doble XL + fritas",
+  "Hamburguesa Americana simple XL + fritas",
+  "Hamburguesa Americana doble XL + fritas",
+  "Hamburguesa Gigante para Compartir (tamaño pizza) + fritas",
+  "Pizza Burger para Compartir (tamaño pizza) + fritas",
+  "Matambre de cerdo a la pizza + fritas o ensalada",
+  "Milanesa de pollo a caballo + fritas o ensalada",
+  "Milanesa de pollo a la suiza + fritas o ensalada",
+  "Milanesa de carne a caballo + fritas o ensalada",
+  "Milanesa de carne a la suiza + fritas o ensalada"
+]);
 let yearCartUpdated=false;
 const previousYearNames=new Map([
  ["Torre de fiambre","Torre de fiambres"],
@@ -120,8 +132,8 @@ let priceUpdated=false;
 for(const item of cart){
  if(!item || typeof item.name!=="string")continue;
  const name=previousYearNames.get(item.name)||item.name;
- const product=PRODUCTS.find(p=>(p.cat==="Empanadas"||p.cat===YEAR_MENU)&&p.name===name);
- if(product?.cat===YEAR_MENU&&(item.price!==product.price||name!==item.name)){
+ const product=PRODUCTS.find(p=>(["Empanadas","Platos","Milanesas",YEAR_MENU].includes(p.cat))&&p.name===name);
+ if(product&&product.cat!=="Empanadas"&&(item.price!==product.price||name!==item.name)){
    item.name=name;
    yearCartUpdated=priceUpdated=true;
  }
@@ -274,7 +286,7 @@ function render(){
    let a=PRODUCTS.filter(x=>x.cat===cat && (cat===YEAR_MENU?yearMatches(x.name+" "+x.desc+" "+YEAR_MENU,q):(x.name+" "+x.desc).toLowerCase().includes(q)));
    a.sort((a,b)=>(a.price===null)-(b.price===null));
    if(!a.length)continue;
-   blocks.push(`<section id="sec-${slug(cat)}" class="menuSection"><div class="sectionTitle"><h2>${cat==="Platos"?"Comidas al plato":cat==="Papas"?"Papas fritas":cat}</h2>${quickWhatsAppButton(cat)}</div><div class="goldline"></div>${cat===YEAR_MENU?yearMenuNotice():""}${cat==="Papas"?`<p class="desc"><strong>Importante:</strong> todos los gramajes corresponden al peso de las papas antes de freír.</p>`:""}<div class="grid">${a.map(x=>`<article class="card product">${x.img?`<div class="seasonFrame"><img class="seasonPhoto" src="${x.img}" alt="${x.name}" width="600" height="656" decoding="async"></div>`:""}<h3>${x.name}</h3><div class="desc">${x.desc||""}</div><div class="row">${x.price!==null?`<span class="price">${money(x.price)}</span>${x.cat==="Pizzas"&&!/al molde/i.test(x.name)?`<button class="halfBtn" onclick="addHalfPizza('${x.name.replaceAll("'","\\'")}',${x.price})">½ · ${money(halfPrice(x.price))}</button>`:""}<button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'${x.cat.replaceAll("'","\\'")}')">${x.cat===YEAR_MENU?"Agregar al carrito":"+"}</button>`:`<span class="soon">CONSULTAR</span>`}</div></article>`).join("")}</div></section>`);
+   blocks.push(`<section id="sec-${slug(cat)}" class="menuSection"><div class="sectionTitle"><h2>${cat==="Platos"?"Comidas al plato":cat==="Papas"?"Papas fritas":cat}</h2>${quickWhatsAppButton(cat)}</div><div class="goldline"></div>${cat===YEAR_MENU?yearMenuNotice():""}${cat==="Papas"?`<p class="desc"><strong>Importante:</strong> todos los gramajes corresponden al peso de las papas antes de freír.</p>`:""}<div class="grid">${a.map(x=>`<article class="card product">${x.img?`<div class="seasonFrame"><img class="seasonPhoto" src="${x.img}" alt="${x.name}" width="600" height="656" decoding="async"></div>`:""}<h3>${x.name}</h3><div class="desc">${x.desc||""}</div><div class="row">${x.price!==null?`<span class="price">${money(x.price)}</span>${x.cat==="Pizzas"&&!/al molde/i.test(x.name)?`<button class="halfBtn" onclick="addHalfPizza('${x.name.replaceAll("'","\\'")}',${x.price})">½ · ${money(halfPrice(x.price))}</button>`:""}<button class="add" aria-label="Agregar al pedido" onclick="add('${x.name.replaceAll("'","\\'")}',${x.price},'${x.cat.replaceAll("'","\\'")}')">${x.cat===YEAR_MENU?"Agregar al carrito":"+"}</button>`:`${x.cat==="Platos"?`<a class="soon" target="_blank" rel="noopener" href="https://wa.me/${QUICK_WHATSAPP}?text=${encodeURIComponent("¡Hola, Consuma! ¿Qué precio y guarnición tiene la "+x.name.toLowerCase()+"?")}">Consultar por WhatsApp</a>`:`<span class="soon">CONSULTAR</span>`}`}</div></article>`).join("")}</div></section>`);
  }
  document.getElementById("content").innerHTML=blocks.sort((a,b)=>Number(b.includes('id="sec-'+slug(YEAR_MENU)+'"'))-Number(a.includes('id="sec-'+slug(YEAR_MENU)+'"'))).join("");
  buildBookPager();
@@ -307,11 +319,11 @@ function changeQty(i,delta){
 function cartTotal(){return cart.reduce((sum,x)=>sum+(x.price||0)*(x.qty||1),0)}
 function renderCart(){
  const priceNote=document.getElementById("yearCartUpdate");
- if(priceNote)priceNote.hidden=!(yearCartUpdated&&cart.some(i=>PRODUCTS.some(p=>p.cat===YEAR_MENU&&p.name===i.name)));
+ if(priceNote)priceNote.hidden=!(yearCartUpdated&&cart.length);
  const el=document.getElementById("cartItems");
  if(!cart.length){el.innerHTML="<p>Tu pedido está vacío.</p>";updateOrderTotals();return}
  el.innerHTML=cart.map((x,i)=>`<div class="ci">
- <div style="flex:1"><b>${x.name}</b>${x.mods&&x.mods.length?`<small>${x.mods.join(" · ")}</small>`:""}</div>
+ <div style="flex:1"><b>${x.name}</b>${retiredItems.has(x.name)?"<small>Fuera de carta. Quitá este producto para continuar.</small>":""}${x.mods&&x.mods.length?`<small>${x.mods.join(" · ")}</small>`:""}</div>
  <div class="qtyCtl"><button onclick="changeQty(${i},-1)">−</button><strong>${x.qty||1}</strong><button onclick="changeQty(${i},1)">+</button></div>
  <span>${money((x.price||0)*(x.qty||1))}</span>
  <button class="remove" onclick="cart.splice(${i},1);saveCart();renderCart()">Quitar</button>
@@ -350,6 +362,7 @@ function shareGPS(){
 }
 function sendWA(){
  const err=document.getElementById("formError");err.classList.remove("show");err.textContent="";
+ if(cart.some(i=>retiredItems.has(i.name))){err.textContent="Quitá los productos que ya no están en la carta antes de enviar el pedido.";err.classList.add("show");return}
  if(!cart.length){err.textContent="Agregá al menos un producto.";err.classList.add("show");return}
  const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),barrio=document.getElementById("customerBarrio").value.trim(),ref=document.getElementById("customerRef").value.trim(),payment=document.getElementById("payment").value,change=document.getElementById("changeFor").value.trim(),note=document.getElementById("orderNote").value.trim();
  const errors=[];if(!name)errors.push("Ingresá tu nombre.");if(!phone)errors.push("Ingresá un teléfono.");if(deliveryMode==="delivery"&&!address)errors.push("Ingresá la dirección de entrega.");if(!payment)errors.push("Elegí la forma de pago.");
